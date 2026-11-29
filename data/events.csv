@@ -1,5 +1,5 @@
 year,settlement,khan,families,origin,dest,dest_note,source,status
-1990,Wat Sarawan,Doun Penh,570,V1,,"Site 15 km from the city near the Kob Srov dike",URC/STT,verified
+1990,Wat Sarawan,Doun Penh,570,V1,R56,"Site 15 km from the city near the Kob Srov dike (mapped at Wat Kob Srov, approximate)",URC/STT,verified
 1991,Wat Moharmontrey,Chamkarmon,300,V2,,"Several unserviced sites, some 10 km from the city",URC,verified
 1992,Casino near Cambodiana,Doun Penh,528,V3,R39,,URC/STT,verified
 1993,Tuol Sav 1,Chamkarmon,38,V4,,,URC,verified
@@ -31,7 +31,7 @@ year,settlement,khan,families,origin,dest,dest_note,source,status
 2003,Railway communities,Toul Kork,300,,R16,,STT,verified
 2004,Various settlements,Phnom Penh,624,,,"KKKHRDA site, 5 km from the city",STT,verified
 2004,Pet Lork Sang,Toul Kork,6,V19,R6,,STT,verified
-2004,Phnom Penh Thmey,Sen Sok,237,V20,,"Plots of land at Wat Chuk Va",STT,verified
+2004,Phnom Penh Thmey,Sen Sok,237,V20,R57,"Plots of land at Wat Chuk Va (mapped at Wat Chhouk Va pagoda, approximate)",STT,verified
 2004,Ponleu Pich,Chamkarmon,123,V21,R47,,STT,verified
 2005,Fine Art University,Doun Penh,83,,,,USAID,verified
 2005,Koh Pich,Chamkarmon,154,V22,R46,,USAID/STT,verified
@@ -64,10 +64,10 @@ year,settlement,khan,families,origin,dest,dest_note,source,status
 2007,Reak Reay,Chamkarmon,100,V40,,"Various locations",HRTF,verified
 2007,Prey Sala 2,Dangkor,278,,,,STT,verified
 2008,Boeng Kak Phum 1,Doun Penh,250,V41,R7;R11,"And other sites",STT/BAB-C,verified
-2008,Boeng Kak Phum 4,Doun Penh,250,V42,,"Chaom Chao, 24 km from the city",STT/BAB-C,verified
+2008,Boeng Kak Phum 4,Doun Penh,250,V42,R58,"Chaom Chao, 24 km from the city (site not named; mapped at Chaom Chao village, approximate)",STT/BAB-C,verified
 2008,Russey Keo,Russey Keo,200,,,,Xinhua,verified
 2008,Banlah S'et,Sen Sok,23,V43,,,STT,verified
-2009,Reak Reay,Chamkarmon,190,V40,,"Chaom Chao",HRTF/STT,verified
+2009,Reak Reay,Chamkarmon,190,V40,R58,"Chaom Chao (site not named; mapped at Chaom Chao village, approximate)",HRTF/STT,verified
 2009,Borei Keila (HIV families),7 Makara,31,V38,R28,"Tuol Sambo (site not named; mapped to Toul Sambo Thmey)",HRTF/LICADHO,verified
 2009,"Boeng Kak villages 1, 2 & 4",Doun Penh,800,,R7,"Offered US$8,000 or a plot at Damnak Trayoeung",STT,verified
 2009,"Group 78, Tonle Bassac",Chamkarmon,146,V44,R29,"Also Roka Koh and other sites",HRTF/LICADHO,verified

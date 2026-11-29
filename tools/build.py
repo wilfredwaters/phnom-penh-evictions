@@ -25,7 +25,11 @@ EXTRA_V = {"17": (11.56633, 104.92177), "36": (11.55136, 104.93501)}
 # Relocation sites off STT's maps. R55: Monorom 1, the village built for evictees
 # on the Mong Reththy oil palm plantation (Choeung Kor commune, Prey Nob, Preah
 # Sihanouk; RSPO filing). Point = the plantation in OpenStreetMap, approximate.
-EXTRA_R = {"55": (10.83886, 103.78980)}
+# R56-R58: destinations FF23 names but STT's maps don't show, placed at the named
+# landmark in OpenStreetMap (approximate): Wat Kob Srov on the Kob Srov dike road;
+# Wat Chhouk Va pagoda (Kok Roka); Chaom Chao village (Por Senchey).
+EXTRA_R = {"55": (10.83886, 103.78980), "56": (11.61901, 104.82134), "57": (11.58898, 104.81425),
+           "58": (11.52814, 104.84319)}
 
 # Relocation site names, from the FF23 p14 legend (STT, Dec 2014).
 R_NAMES = {
@@ -44,6 +48,8 @@ R_NAMES = {
     48: "Samrong Meanchey Thmey", 49: "Borei Keila (Phnom Bat)", 50: "Peap Nhonhum Nei Kuma Center",
     51: "GK Rafaela", 52: "Roung Damrei", 53: "Samrong Khang Lech", 54: "Chey Chhomnas",
     55: "Monorom 1, Mong Reththy plantation, Preah Sihanouk (approximate)",
+    56: "Kob Srov dike site (approximate)", 57: "Wat Chuk Va plots (approximate)",
+    58: "Chaom Chao, site not named (approximate)",
 }
 
 

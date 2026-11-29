@@ -125,7 +125,7 @@ button{font:13px sans-serif;padding:5px 10px;border:1px solid #888;border-radius
     <li>STT calls its record "not exhaustive". It counts families, not people; at roughly five people per family, 29,700 families is about 150,000 people.</li>
     <li>Positions are read off printed maps at 1:100,000 to 1:140,000 and are good to a few hundred meters, not to the house.</li>
     <li><span id="unplaced"></span></li>
-    <li>Where a record names several sites without counts, families are split evenly between them. A few site names are matched by judgment (noted in the popups). Monorom 1, where 99 Bassac families were moved in 1998, lies 150 km away in Preah Sihanouk province; its point is the Mong Reththy plantation in OpenStreetMap, so it is approximate. Zoom out to see it.</li>
+    <li>Where a record names several sites without counts, families are split evenly between them. A few site names are matched by judgment (noted in the popups). Monorom 1, where 99 Bassac families were moved in 1998, lies 150 km away in Preah Sihanouk province; its point is the Mong Reththy plantation in OpenStreetMap, so it is approximate. Zoom out to see it. Three more destinations named by STT but not on its maps are placed at a landmark of the same name and marked approximate: the Kob Srov dike site (1990), Wat Chuk Va plots (2004) and Chaom Chao (2008, 2009).</li>
     <li>Many relocated families later left the sites, so arrivals are not current populations.</li>
     <li>6 of the 132 threatened settlements have no point on STT's maps (four in 7 Makara, two at Boeng Trabek) and are not shown. Thirteen with no notification year appear in 2014.</li>
   </ul>
@@ -155,6 +155,9 @@ var COL = {ev:'#f07a1a', rel:'#f2c200', flow:'#2f6fbf', thr:'#9b3fb5', site:'#8a
 // data.js row layouts (see tools/build.py).
 var E = {year:0, name:1, khan:2, fam:3, origin:4, dest:5, note:6, src:7, status:8};
 var S = {lat:0, lon:1, name:2, khan:3};
+// Sites FF23 names but STT's maps don't show: the OpenStreetMap landmark used.
+var EXTRA_SITE = {R56:'Wat Kob Srov', R57:'Wat Chhouk Va pagoda', R58:'Chaom Chao village'};
+function osm(name){ return '<a href="https://www.openstreetmap.org/search?query=' + encodeURIComponent(name + ', Phnom Penh') + '" target="_blank" rel="noopener">OpenStreetMap: ' + esc(name) + '</a> (approximate location)'; }
 // STT publications behind every record, linked from the popups.
 var DOCS = {
   ff23:'<a href="https://data.opendevelopmentmekong.net/dataset/32c30dbb-6f70-4ad2-bac7-e456621da006" target="_blank" rel="noopener">STT Facts &amp; Figures 23 (Dec 2014)</a>',
@@ -243,7 +246,7 @@ function sitePopup(id){
   });
   return '<b>' + esc(s[S.name]) + '</b><br><span class="lbl">Relocation site</span>' +
     (rows.length ? rows.join('') : '<div style="margin-top:4px" class="lbl">No eviction in the STT record is linked to this site.</div>') +
-    '<div class="lbl" style="margin-top:4px">Sources: ' + (id === 'R55' ? DOCS.monorom : DOCS.ff21 + ' (site survey), ' + DOCS.ff23 + ' (moves)') + '</div>';
+    '<div class="lbl" style="margin-top:4px">Sources: ' + (id === 'R55' ? DOCS.monorom : EXTRA_SITE[id] ? DOCS.ff23 + ' (the move), ' + osm(EXTRA_SITE[id]) : DOCS.ff21 + ' (site survey), ' + DOCS.ff23 + ' (moves)') + '</div>';
 }
 
 // --- Draw state for a year ------------------------------------------

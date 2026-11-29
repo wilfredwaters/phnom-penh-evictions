@@ -1,6 +1,6 @@
 year,settlement,khan,families,origin,dest,dest_note,source,status
 1990,Wat Sarawan,Doun Penh,570,V1,R56,"Site 15 km from the city near the Kob Srov dike (mapped at Wat Kob Srov, approximate)",URC/STT,verified
-1991,Wat Moharmontrey,Chamkarmon,300,V2,,"Several unserviced sites, some 10 km from the city",URC,verified
+1991,Wat Moharmontrey,Chamkarmon,300,V2,R61,"Several unserviced sites, some 10 km from the city (sites not named; placeholder point 10 km from the centre)",URC,verified
 1992,Casino near Cambodiana,Doun Penh,528,V3,R39,,URC/STT,verified
 1993,Tuol Sav 1,Chamkarmon,38,V4,,,URC,verified
 1994,Several sites,Phnom Penh,1220,,,"16 settlements; locations unknown",URC/COHRE,verified
@@ -29,7 +29,7 @@ year,settlement,khan,families,origin,dest,dest_note,source,status
 2002,Block Tanpa,Doun Penh,298,V17,R12,,STT,verified
 2003,Stung Meanchey dump site,Meanchey,156,V18,R33,,STT,verified
 2003,Railway communities,Toul Kork,300,,R16,,STT,verified
-2004,Various settlements,Phnom Penh,624,,,"KKKHRDA site, 5 km from the city",STT,verified
+2004,Various settlements,Phnom Penh,624,,R60,"KKKHRDA site, 5 km from the city (location not found; placeholder point 5 km from the centre)",STT,verified
 2004,Pet Lork Sang,Toul Kork,6,V19,R6,,STT,verified
 2004,Phnom Penh Thmey,Sen Sok,237,V20,R57,"Plots of land at Wat Chuk Va (mapped at Wat Chhouk Va pagoda, approximate)",STT,verified
 2004,Ponleu Pich,Chamkarmon,123,V21,R47,,STT,verified
@@ -41,14 +41,14 @@ year,settlement,khan,families,origin,dest,dest_note,source,status
 2005,Plouv 317,Toul Kork,57,V26,R8,,STT,verified
 2005,Plouv 335,Toul Kork,57,V27,R8,,STT,verified
 2005,Plouv 566,Toul Kork,57,V28,R8,,STT,verified
-2005,Bassac / Ministry of Foreign Affairs,Chamkarmon,32,V29,,"Aphiwat Thmey 32, 16 km from the city",STT,verified
+2005,Bassac / Ministry of Foreign Affairs,Chamkarmon,32,V29,R14,"Aphiwat Thmey 32, 16 km from the city (inferred: STT's site list names Aphiwat Thmey Sampi, and sampi reads as 32)",STT,verified
 2005,Boeng Trabek,Chamkarmon,550,,,,STT,verified
 2005,Boeng Kbal Damrei (CPC village),Russey Keo,2349,,,,USAID,verified
 2005,Borei Keila,7 Makara,1060,V38,,"On-site apartments, disputed allocation",USAID,verified
 2005,Sangkum Thmey & Wat Botum,Doun Penh,68,,,,USAID,verified
 2005,Doun Penh Hospital,Doun Penh,924,,,,STT,verified
 2005,Phum Rong Chak,Sen Sok,545,V30,,,USAID/LICADHO,verified
-2006,Behind Health Centre,Toul Kork,135,V31,,"Aphiwat Thmey 2, 22 km from the city",STT,verified
+2006,Behind Health Centre,Toul Kork,135,V31,R59,"Aphiwat Thmey 2, 22 km from the city (approximate: placed beside Aphiwat Thmey I and III in Kork Roka)",STT,verified
 2006,Boeng Kak area,Toul Kork,170,,R6,,STT,verified
 2006,Dey Krahorm,Chamkarmon,1465,V32,R7,,STT,verified
 2006,Private land,Dangkor,56,,R25,,STT,verified
@@ -74,11 +74,11 @@ year,settlement,khan,families,origin,dest,dest_note,source,status
 2009,Hanoi Road,Sen Sok,12,V45,,,HRTF,verified
 2009,Rotes Pleung A,Toul Kork,12,V46,R16,,LICADHO,verified
 2009,Rotes Pleung B,Toul Kork,12,V47,R16,,LICADHO,verified
-2009,Tomnop Teok,Chamkarmon,288,V48,,"Plots offered in Kandal province",HRTF,verified
+2009,Tomnop Teok,Chamkarmon,288,V48,R62,"Plots offered in Kandal province (approximate: placed at Ta Khmao, Kandal's capital; another report says Dangkor)",HRTF,verified
 2009,Chraoy Changvar,Chrouy Changva,27,V39,,,HRTF,verified
 2009,Dey Krahorm,Chamkarmon,152,V49,R7,,LICADHO,verified
 2010,"Boeng Kak Lake villages 4, 6, 22 and others",Doun Penh,1050,,,"Gradual displacement",STT,verified
-2010,Boeng Kak Village 2,Doun Penh,18,V50,,"US$236 or a plot in Dangkor",PPPost,verified
+2010,Boeng Kak Village 2,Doun Penh,18,V50,R63,"US$236 or a plot in Dangkor (approximate: placed at the centre of Dangkor)",PPPost,verified
 2010,Boeng Trabek Lake,Chamkarmon,150,,,,PPPost,verified
 2010,Kilometre 6,Russey Keo,35,,,,LICADHO,verified
 2010,"Phum 104, Railway Boeng Kak",Toul Kork,257,,,,PPPost,verified

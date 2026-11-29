@@ -29,7 +29,16 @@ EXTRA_V = {"17": (11.56633, 104.92177), "36": (11.55136, 104.93501)}
 # landmark in OpenStreetMap (approximate): Wat Kob Srov on the Kob Srov dike road;
 # Wat Chhouk Va pagoda (Kok Roka); Chaom Chao village (Por Senchey).
 EXTRA_R = {"55": (10.83886, 103.78980), "56": (11.61901, 104.82134), "57": (11.58898, 104.81425),
-           "58": (11.52814, 104.84319)}
+           "58": (11.52814, 104.84319),
+           # R59-R63: vaguer destinations, placed at the area or distance the record gives.
+           "59": (11.5971, 104.8115),   # Aphiwat Thmey 2: beside Aphiwat Thmey I and III, Kork Roka
+           "60": (11.5313, 104.9180),   # KKKHRDA site: placeholder 5 km south of Wat Phnom
+           "61": (11.5120, 104.8580),   # Wat Moharmontrey's sites: placeholder 10 km south-west
+           "62": (11.4687, 104.9451),   # plots in Kandal province: Ta Khmao, the provincial capital
+           "63": (11.5058, 104.8914)}   # a plot in Dangkor: centre of Dangkor khan
+
+# Every site outside STT's own maps is approximate.
+APPROX = [f"R{n}" for n in EXTRA_R]
 
 # Relocation site names, from the FF23 p14 legend (STT, Dec 2014).
 R_NAMES = {
@@ -50,6 +59,9 @@ R_NAMES = {
     55: "Monorom 1, Mong Reththy plantation, Preah Sihanouk (approximate)",
     56: "Kob Srov dike site (approximate)", 57: "Wat Chuk Va plots (approximate)",
     58: "Chaom Chao, site not named (approximate)",
+    59: "Aphiwat Thmey 2 (approximate)", 60: "KKKHRDA site (placeholder: only '5 km from the city' is known)",
+    61: "Wat Moharmontrey evictees' sites (placeholder: only 'some 10 km from the city' is known)",
+    62: "Plots in Kandal province (approximate: Ta Khmao)", 63: "Plot in Dangkor (approximate: khan centre)",
 }
 
 
@@ -119,7 +131,8 @@ def main():
           f"var EVENTS = {json.dumps(events, separators=(',', ':'), ensure_ascii=False)};\n"
           "// THREATS (F&F 24): [lat, lon, name, khan, families, year notified or null,\n"
           "//          f|i formal or informal threat, notice, reason, year settled]\n"
-          f"var THREATS = {json.dumps(threats, separators=(',', ':'), ensure_ascii=False)};\n")
+          f"var THREATS = {json.dumps(threats, separators=(',', ':'), ensure_ascii=False)};\n"
+          f"var APPROX = {json.dumps(APPROX)};  // sites placed approximately\n")
     (ROOT / "data.js").write_text(js)
 
     placed = sum(1 for e in events if e[4] or e[5])

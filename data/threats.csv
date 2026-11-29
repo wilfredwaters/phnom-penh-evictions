@@ -1,0 +1,133 @@
+name,khan,families,settled,notified,status,notice,reason,code,lat,lon
+Chao Punheahok,Chamkarmon,33,1987,2005,formal,Formal written notice,City (public) development,CMN04,11.54694,104.92611
+Vatt Thann,Chamkarmon,49,1983,2011,formal,Formal written notice,Other,CMN05,11.54566,104.92998
+Samaki Rungroeung,Chamkarmon,70,1982,2010,formal,Formal written notice,Canal improvement,CMN07,11.5287,104.92393
+Boeng Trabek Phum 3,Chamkarmon,20,1980,2010,formal,Formal written notice,Canal improvement,,,
+Boeng Trabek Lu Tek Sahuy,Chamkarmon,150,1978,2010,formal,Formal written notice,Canal improvement,CMN19,11.53136,104.92085
+Boeng Trabek,Chamkarmon,36,1983,2010,formal,Formal written notice,Canal improvement,CMN20,11.53006,104.92254
+Boeng Trabek,Chamkarmon,105,1983,2010,formal,Formal written notice,Canal improvement,CMN30,11.53182,104.92113
+"Rous Ray, Boeng Kak",Doun Penh,68,1993,,formal,Formal written notice,Other,DP02,11.58356,104.91226
+Krom Spean,Doun Penh,26,1986,2011,formal,Formal written notice,Green space improvement,DP15,11.58701,104.91944
+Pum Prek,Chbar Ampov,100,1979,2004,formal,Formal written notice,New bridge/road construction,MC09,11.53036,104.93432
+"O' Andong, Chomreun Aphiwat",Chbar Ampov,87,1989,2010,formal,Formal written notice,Canal improvement,MC101,11.49286,104.94979
+Bro Chhomvong,Chbar Ampov,20,1979,,formal,Formal written notice,Canal improvement,MC16,11.52921,104.94503
+Ta Ngov Loeu,Chbar Ampov,19,1990,2012,formal,Formal written notice,Canal improvement,MC48,11.52852,104.94233
+Steung Meanchey,Meanchey,500,1989,2010,formal,Formal written notice,Canal improvement,MC29,11.54808,104.8961
+Orn Daung 3 ‐ 4 ‐ 5 ‐ 6,Porsenchey,1039,2006,2012,formal,Formal written notice,Canal improvement,PC03,11.59234,104.81677
+Prey Chisak,Porsenchey,14,1993,2009,formal,Formal written notice,City (public) development,PC15,11.53316,104.83177
+Boeng Chouk,Russey Keo,57,1992,2010,formal,Formal written notice,"Other, road improvement",RSK07,11.61329,104.88783
+Lor Kombor/Stoeung Kombot,Russey Keo,420,1984,2012,formal,Formal written notice,Existing road extension/widening,RSK46,11.64958,104.86013
+Chekor Thmey,Russey Keo,93,1979,2011,formal,Formal written notice,Other,RSK54,11.6149,104.91118
+Mitapheap,Russey Keo,48,1985,2011,formal,Formal written notice,New bridge/road construction,RSK55,11.611,104.91221
+Phsar Touch AB,Russey Keo,90,1988,2010,formal,Formal written notice,Green space improvement,RSK75,11.5906,104.91878
+Phum Samaki,Russey Keo,18,1992,2008,formal,Formal written notice,Green space improvement,RSK76,11.598,104.91892
+Klang Sang,Russey Keo,25,1999,2010,formal,Formal written notice,Green space improvement,RSK77,11.60254,104.91864
+Tralork Bek,Toul Kork,801,1989,2006,formal,Formal written notice,Existing road extension/widening,TK01,11.57009,104.88841
+Phum 101,Toul Kork,59,2007,,formal,Formal written notice,Existing road extension/widening,TK05,11.57704,104.90458
+Plov Rotplerng,Toul Kork,65,1990,2011,formal,Formal written notice,Existing road extension/widening,TK11,11.57198,104.90267
+Mong Diyal,7 Makara,13,1993,2010,informal,Other,Building construction,,,
+Thmor Da,7 Makara,13,1993,2013,informal,Other,Other/Unclear,,,
+Borei Keila Building B,7 Makara,14,2000,2012,informal,Verbal relocation proposal,Building construction,,,
+Borei Keila Tong Tmey Dey Chas,7 Makara,156,1997,2012,informal,Verbal relocation proposal,Building construction,,,
+Boeng Trabek,Chamkarmon,45,1983,2006,informal,Verbal relocation proposal,Other/Unclear,,,
+Sang Kat Tomnup Teok,Chamkarmon,200,1980,2013,informal,Rumor or hearsay,Existing road extension/widening,CMN06,11.54663,104.90273
+Boeng Tompun,Chamkarmon,90,1983,2003,informal,Rumor or hearsay,Canal improvement,CMN09,11.53207,104.92678
+Spean Cheu,Chamkarmon,36,1979,2000,informal,Formal meeting,New bridge/road construction,CMN12,11.53142,104.92221
+Plove 101,Chamkarmon,12,1988,1993,informal,Rumor or hearsay,Existing road extension/widening,CMN14,11.53312,104.92198
+Phum12,Chamkarmon,12,1983,2010,informal,Rumor or hearsay,Other,CMN28,11.53147,104.92743
+T87,Chamkarmon,40,1990,2011,informal,Rumor or hearsay,Building construction,CMN29,11.54415,104.93097
+Teok Thla,Dangkor,40,2003,2012,informal,Formal meeting,Existing road extension/widening,DK27,11.4453,104.80375
+"Kdey Sangkeom, Khvar",Dangkor,75,1989,2008,informal,Rumor or hearsay,Other/Unclear,DK36,11.51657,104.902
+Phum Kandal,Dangkor,22,1995,2013,informal,Verbal eviction notice,Other/Unclear,DK37,11.48808,104.89553
+Roluos,Dangkor,56,1985,2012,informal,Rumor or hearsay,City beautification,DK39,11.48238,104.90094
+Tuol Tatok,Dangkor,27,1985,2012,informal,Formal meeting,Canal improvement,DK44,11.46635,104.90905
+Daun Ov,Dangkor,60,1983,2008,informal,Formal meeting,Other/Unclear,DK45,11.4981,104.90331
+Cherng Ek,Dangkor,45,1983,2013,informal,Formal meeting,Other/Unclear,DK47,11.49626,104.90112
+Mor,Dangkor,30,1979,2012,informal,Other,City beautification,DK51,11.52466,104.88923
+Samnaksongkae,Dangkor,60,1980,2011,informal,Rumor or hearsay,Canal improvement,DK57,11.446,104.92126
+Kamreang,Dangkor,20,2002,2009,informal,Rumor or hearsay,Other/Unclear,DK58,11.48769,104.84299
+Baku,Dangkor,50,2010,2015,informal,Verbal relocation proposal,Other/Unclear,DK59,11.47769,104.8838
+Plov Rotplerng,Doun Penh,65,1988,2010,informal,Rumor or hearsay,Existing road extension/widening,DP03,11.5686,104.91657
+Front of Sorya Mall,Doun Penh,35,1980,2008,informal,Rumor or hearsay,Other/Unclear,DP07,11.56616,104.9237
+Kolap,Doun Penh,15,1979,2003,informal,Rumor or hearsay,City beautification,DP24,11.58436,104.9195
+Soraya,Doun Penh,15,1988,2009,informal,Rumor or hearsay,Other/Unclear,DP32,11.56975,104.91955
+Plov Rotplerng,Doun Penh,36,1993,2010,informal,Rumor or hearsay,Existing road extension/widening,DP33,11.5714,104.90985
+Plov Rotplerng,Doun Penh,35,1993,2013,informal,Rumor or hearsay,New bridge/road construction,DP34,11.5725,104.90715
+Krom 21,Meanchey,70,1994,2011,informal,Rumor or hearsay,City beautification,MC104,11.52347,104.92962
+Tnaut Chrom 5,Meanchey,18,2008,2010,informal,Rumor or hearsay,Existing road extension/widening,MC108,11.52145,104.90624
+Peap Nhohnem Ney Komar,Meanchey,20,2006,2012,informal,Rumor or hearsay,Building construction,MC32,11.54492,104.88181
+Prek Takong 1,Meanchey,14,1994,2012,informal,Verbal relocation proposal,Green space improvement,MC71,11.51975,104.93494
+Phum Prek Tanou,Meanchey,65,1980,2011,informal,Rumor or hearsay,Other/Unclear,MC72,11.52223,104.93447
+Phum Prek Tanou,Meanchey,20,1980,2009,informal,Verbal relocation proposal,City beautification,MC76,11.52922,104.93065
+Prek Tanuo,Meanchey,130,1987,2010,informal,Rumor or hearsay,Building construction,MC79,11.51437,104.91765
+Prek Takong 1,Meanchey,364,1979,2009,informal,Rumor or hearsay,Other/Unclear,MC78,11.52403,104.93377
+Phum Prek Ta Nu 1,Meanchey,350,1979,2011,informal,Rumor or hearsay,Other/Unclear,MC81,11.5271,104.93051
+Phum Tuol Ror Ka,Meanchey,270,1981,2012,informal,Rumor or hearsay,Green space improvement,MC87,11.51447,104.93671
+Phum Tuol Ror Ka,Meanchey,85,1981,2010,informal,Verbal eviction notice,Green space improvement,MC90,11.5124,104.93745
+Moil (Sambok Chab),Meanchey,24,1992,2008,informal,Other,New bridge/road construction,MC91,11.52512,104.88951
+Boeung Chuk,Chbar Ampov,39,1993,,informal,Verbal relocation proposal,Lake filling,MC02,11.53092,104.9504
+Deum Slaeng,Chbar Ampov,230,1979,2011,informal,Rumor or hearsay,Building construction,MC05,11.53474,104.94071
+Khroy Vot Yuon,Chbar Ampov,190,1980,2010,informal,Rumor or hearsay,River bank improvement,MC06,11.53657,104.93288
+Deomchan,Chbar Ampov,150,1980,2012,informal,Rumor or hearsay,Other/Unclear,MC07,11.53257,104.93298
+Pum Derm Makleau,Chbar Ampov,167,1980,2000,informal,Rumor or hearsay,Other/Unclear,MC08,11.52798,104.93549
+Dermslaeng,Chbar Ampov,60,2003,2010,informal,Rumor or hearsay,City beautification,MC102,11.53777,104.9388
+Pum Derm Ampil,Chbar Ampov,30,1980,1987,informal,Rumor or hearsay,Other/Unclear,MC14,11.5312,104.93759
+Phum Doemchan,Chbar Ampov,110,1985,2010,informal,Rumor or hearsay,River bank improvement,MC15,11.5379,104.93358
+Phum Chroy Bassac,Chbar Ampov,11,1980,2008,informal,Verbal eviction notice,New bridge/road construction,MC47,11.5277,104.93908
+Phum Ou AnDaung,Chbar Ampov,115,2000,2012,informal,Other,City beautification,MC61,11.49563,104.94729
+Saharkum Preah Christ Vealsbov,Chbar Ampov,82,2003,2011,informal,Other,Other/Unclear,MC94,11.50896,104.9675
+On Dong Ta Eng,Chbar Ampov,50,1992,2013,informal,Rumor or hearsay,Other,MC95,11.46995,104.99406
+Chmar Ert,Chbar Ampov,24,1982,2013,informal,Formal meeting,Existing road extension/widening,MC97,11.48456,104.97105
+Probrork Khangcherng,Porsenchey,20,1979,2011,informal,Formal meeting,Other,PC05,11.56623,104.85743
+Probrork Khangcherng,Porsenchey,30,1979,2011,informal,Formal meeting,Other,PC06,11.56646,104.85902
+Probrork Khangcherng,Porsenchey,100,1979,2011,informal,Formal meeting,Other,PC07,11.56688,104.86242
+Chamkaovleok,Porsenchey,50,2006,2013,informal,Rumor or hearsay,Building construction,PC08,11.56553,104.84504
+Tagoun,Porsenchey,76,1996,2011,informal,Formal meeting,Other,PC09,11.56512,104.84956
+Tikhak Banho,Porsenchey,25,1979,2009,informal,Formal meeting,Other,PC12,11.56643,104.81224
+Tuol Pongro Saenchey,Porsenchey,160,2000,2013,informal,Other,Other,PC18,11.51366,104.86291
+Boeung Salang,Russey Keo,120,1979,2010,informal,Formal meeting,New bridge/road construction,RSK03,11.60563,104.91464
+Boeung Salang,Russey Keo,80,1979,2010,informal,Rumor or hearsay,New bridge/road construction,RSK04,11.60568,104.91297
+Boeung Chuk,Russey Keo,18,1993,2010,informal,Rumor or hearsay,Existing road extension/widening,RSK106,11.61491,104.88822
+Spean Kpous,Russey Keo,75,1979,2012,informal,Rumor or hearsay,Building construction,RSK107,11.62139,104.90905
+Spean Kpous,Russey Keo,17,1982,2012,informal,Rumor or hearsay,Existing road extension/widening,RSK11,11.61753,104.91119
+Phum Mitpheap,Russey Keo,17,1979,2011,informal,Rumor or hearsay,Other,RSK79,11.61358,104.91189
+Phum Kroulkor,Russey Keo,37,1979,2009,informal,Rumor or hearsay,New bridge/road construction,RSK117,11.61184,104.91767
+Phum Khur,Russey Keo,26,1979,2008,informal,Rumor or hearsay,River bank improvement,RSK25,11.63384,104.89893
+Phum Kor,Russey Keo,45,1979,2011,informal,Rumor or hearsay,Green space improvement,RSK30,11.63265,104.90093
+Chom Rernphal,Russey Keo,92,1979,2012,informal,Rumor or hearsay,Other,RSK38,11.63761,104.88835
+Phum 3,Russey Keo,160,1980,2011,informal,Rumor or hearsay,Green space improvement,RSK39,11.63807,104.88755
+Lou (Deom Por),Russey Keo,80,1984,2012,informal,Rumor or hearsay,Canal improvement,RSK40,11.63875,104.88373
+Pumlou,Russey Keo,110,1993,,informal,Verbal eviction notice,Building construction,RSK43,11.64913,104.8718
+"Pumlou 1, Lou1",Russey Keo,60,1979,,informal,Rumor or hearsay,Green space improvement,RSK44,11.64642,104.87403
+Tuol Sangkae,Russey Keo,65,1996,2008,informal,Formal meeting,New bridge/road construction,RSK85,11.65327,104.86876
+Tuol Sangkae,Russey Keo,85,1995,2011,informal,Formal meeting,New bridge/road construction,RSK89,11.61538,104.91702
+Mitpheap,Russey Keo,70,1983,2010,informal,Rumor or hearsay,New bridge/road construction,RSK16,11.61597,104.91138
+Yeur Trey (c),Russey Keo,88,1979,2010,informal,Rumor or hearsay,Existing road extension/widening,RSK92,11.58504,104.90841
+Borei Metapheap,Russey Keo,35,1979,2011,informal,Formal meeting,Other,RSK93,11.59033,104.91199
+Tuol Sangkae,Russey Keo,85,1988,2012,informal,Rumor or hearsay,New bridge/road construction,RSK94,11.59185,104.91325
+Tuol sangkae,Russey Keo,90,1989,2012,informal,Rumor or hearsay,New bridge/road construction,RSK56,11.59401,104.91455
+Tuol Sangkae,Russey Keo,60,1992,2011,informal,Formal meeting,New bridge/road construction,RSK65,11.58762,104.91004
+Behind Pasteur,Chraoy Changvar,20,1993,2012,informal,Rumor or hearsay,City beautification,RSK114,11.57844,104.93571
+Pasteur,Chraoy Changvar,320,1980,2013,informal,Verbal relocation proposal,Other,RSK116,11.57958,104.93576
+Kien Khlang,Chraoy Changvar,34,1989,,informal,Verbal eviction notice,Building construction,RSK63,11.62622,104.92046
+Doeumkor 1,Chraoy Changvar,15,1979,2011,informal,Formal meeting,Other,RSK64,11.61767,104.92019
+Preak Taroth,Chraoy Changvar,35,1982,2010,informal,Rumor or hearsay,River bank improvement,RSK67,11.66439,104.86689
+Prek Tasek,Chraoy Changvar,23,1970,2011,informal,Formal meeting,Building construction,RSK68,11.62291,104.91674
+Khtor,Chraoy Changvar,30,1980,2013,informal,Verbal eviction notice,City beautification,RSK69,11.65999,104.91155
+Preak Taroth,Chraoy Changvar,25,1979,2012,informal,Rumor or hearsay,Existing road extension/widening,RSK70,11.65773,104.87081
+Phum Praek Tasek,Chraoy Changvar,110,1979,2011,informal,Rumor or hearsay,Other,RSK71,11.62875,104.91235
+Preak Rang,Chraoy Changvar,25,1990,2008,informal,Rumor or hearsay,Other,RSK72,11.64202,104.89431
+Dey Meas,Chraoy Changvar,110,1979,,informal,Verbal eviction notice,City beautification,RSK74,11.63017,104.91981
+"Phum Trapang Svay, Trapaing Svay‐Kaksekor",Sensok,90,1992,2011,informal,Rumor or hearsay,Existing road extension/widening,SS09,11.59684,104.86278
+Krom 8,Sensok,30,1992,2005,informal,Rumor or hearsay,Existing road extension/widening,SS22,11.57341,104.87998
+Phum Tumnob (Trolok Bek),Sensok,20,1985,2012,informal,Rumor or hearsay,Other,SS33,11.57033,104.88744
+Phum Tropang Rang Chas,Sensok,500,1992,,informal,Other,Other,SS38,11.6374,104.84337
+Phum 5 Khnorng,Sensok,150,1980,,informal,Rumor or hearsay,Green space improvement,SS39,11.66002,104.8641
+Teuk Thla2,Sensok,35,1994,2011,informal,Verbal relocation proposal,Existing road extension/widening,SS43,11.55907,104.86629
+Kroy Mongdiyal,Toul Kork,55,1986,2010,informal,Rumor or hearsay,City beautification,TK13,11.55857,104.9045
+Plov 347,Toul Kork,180,1985,,informal,Rumor or hearsay,Existing road extension/widening,TK15,11.58729,104.89489
+Krom 54,Toul Kork,122,2003,,informal,Rumor or hearsay,New bridge/road construction,TK16,11.58288,104.9071
+Phum7,Toul Kork,85,1989,2005,informal,Rumor or hearsay,Existing road extension/widening,TK22,11.56464,104.88996
+Community 102,Toul Kork,87,1988,,informal,Rumor or hearsay,Existing road extension/widening,TK27,11.57406,104.90268
+Phum 14,Toul Kork,20,1987,2011,informal,Formal meeting,Canal improvement,TK34,11.5537,104.90026
+Phum Boeng Salang,Toul Kork,19,1990,2007,informal,Formal meeting,Existing road extension/widening,TK37,11.55719,104.90012

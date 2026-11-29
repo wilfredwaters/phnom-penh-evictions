@@ -1,0 +1,1322 @@
+[
+{
+"name": "Mong Diyal",
+"khan": "7 Makara",
+"settled": 1993,
+"families": 13,
+"status": "informal",
+"notified": 2010,
+"notice": "Other",
+"reason": "Building construction"
+},
+{
+"name": "Thmor Da",
+"khan": "7 Makara",
+"settled": 1993,
+"families": 13,
+"status": "informal",
+"notified": 2013,
+"notice": "Other",
+"reason": "Other/Unclear"
+},
+{
+"name": "Borei Keila Building B",
+"khan": "7 Makara",
+"settled": 2000,
+"families": 14,
+"status": "informal",
+"notified": 2012,
+"notice": "Verbal relocation proposal",
+"reason": "Building construction"
+},
+{
+"name": "Borei Keila Tong Tmey Dey Chas",
+"khan": "7 Makara",
+"settled": 1997,
+"families": 156,
+"status": "informal",
+"notified": 2012,
+"notice": "Verbal relocation proposal",
+"reason": "Building construction"
+},
+{
+"name": "Boeng Trabek",
+"khan": "Chamkarmon",
+"settled": 1983,
+"families": 45,
+"status": "informal",
+"notified": 2006,
+"notice": "Verbal relocation proposal",
+"reason": "Other/Unclear"
+},
+{
+"name": "Sang Kat Tomnup Teok",
+"khan": "Chamkarmon",
+"settled": 1980,
+"families": 200,
+"status": "informal",
+"notified": 2013,
+"notice": "Rumor or hearsay",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Boeng Tompun",
+"khan": "Chamkarmon",
+"settled": 1983,
+"families": 90,
+"status": "informal",
+"notified": 2003,
+"notice": "Rumor or hearsay",
+"reason": "Canal improvement"
+},
+{
+"name": "Spean Cheu",
+"khan": "Chamkarmon",
+"settled": 1979,
+"families": 36,
+"status": "informal",
+"notified": 2000,
+"notice": "Formal meeting",
+"reason": "New bridge/road construction"
+},
+{
+"name": "Plove 101",
+"khan": "Chamkarmon",
+"settled": 1988,
+"families": 12,
+"status": "informal",
+"notified": 1993,
+"notice": "Rumor or hearsay",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Phum12",
+"khan": "Chamkarmon",
+"settled": 1983,
+"families": 12,
+"status": "informal",
+"notified": 2010,
+"notice": "Rumor or hearsay",
+"reason": "Other"
+},
+{
+"name": "T87",
+"khan": "Chamkarmon",
+"settled": 1990,
+"families": 40,
+"status": "informal",
+"notified": 2011,
+"notice": "Rumor or hearsay",
+"reason": "Building construction"
+},
+{
+"name": "Teok Thla",
+"khan": "Dangkor",
+"settled": 2003,
+"families": 40,
+"status": "informal",
+"notified": 2012,
+"notice": "Formal meeting",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Kdey Sangkeom, Khvar",
+"khan": "Dangkor",
+"settled": 1989,
+"families": 75,
+"status": "informal",
+"notified": 2008,
+"notice": "Rumor or hearsay",
+"reason": "Other/Unclear"
+},
+{
+"name": "Phum Kandal",
+"khan": "Dangkor",
+"settled": 1995,
+"families": 22,
+"status": "informal",
+"notified": 2013,
+"notice": "Verbal eviction notice",
+"reason": "Other/Unclear"
+},
+{
+"name": "Roluos",
+"khan": "Dangkor",
+"settled": 1985,
+"families": 56,
+"status": "informal",
+"notified": 2012,
+"notice": "Rumor or hearsay",
+"reason": "City beautification"
+},
+{
+"name": "Tuol Tatok",
+"khan": "Dangkor",
+"settled": 1985,
+"families": 27,
+"status": "informal",
+"notified": 2012,
+"notice": "Formal meeting",
+"reason": "Canal improvement"
+},
+{
+"name": "Daun Ov",
+"khan": "Dangkor",
+"settled": 1983,
+"families": 60,
+"status": "informal",
+"notified": 2008,
+"notice": "Formal meeting",
+"reason": "Other/Unclear"
+},
+{
+"name": "Cherng Ek",
+"khan": "Dangkor",
+"settled": 1983,
+"families": 45,
+"status": "informal",
+"notified": 2013,
+"notice": "Formal meeting",
+"reason": "Other/Unclear"
+},
+{
+"name": "Mor",
+"khan": "Dangkor",
+"settled": 1979,
+"families": 30,
+"status": "informal",
+"notified": 2012,
+"notice": "Other",
+"reason": "City beautification"
+},
+{
+"name": "Samnaksongkae",
+"khan": "Dangkor",
+"settled": 1980,
+"families": 60,
+"status": "informal",
+"notified": 2011,
+"notice": "Rumor or hearsay",
+"reason": "Canal improvement"
+},
+{
+"name": "Kamreang",
+"khan": "Dangkor",
+"settled": 2002,
+"families": 20,
+"status": "informal",
+"notified": 2009,
+"notice": "Rumor or hearsay",
+"reason": "Other/Unclear"
+},
+{
+"name": "Baku",
+"khan": "Dangkor",
+"settled": 2010,
+"families": 50,
+"status": "informal",
+"notified": 2015,
+"notice": "Verbal relocation proposal",
+"reason": "Other/Unclear"
+},
+{
+"name": "Plov Rotplerng",
+"khan": "Doun Penh",
+"settled": 1988,
+"families": 65,
+"status": "informal",
+"notified": 2010,
+"notice": "Rumor or hearsay",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Front of Sorya Mall",
+"khan": "Doun Penh",
+"settled": 1980,
+"families": 35,
+"status": "informal",
+"notified": 2008,
+"notice": "Rumor or hearsay",
+"reason": "Other/Unclear"
+},
+{
+"name": "Kolap",
+"khan": "Doun Penh",
+"settled": 1979,
+"families": 15,
+"status": "informal",
+"notified": 2003,
+"notice": "Rumor or hearsay",
+"reason": "City beautification"
+},
+{
+"name": "Soraya",
+"khan": "Doun Penh",
+"settled": 1988,
+"families": 15,
+"status": "informal",
+"notified": 2009,
+"notice": "Rumor or hearsay",
+"reason": "Other/Unclear"
+},
+{
+"name": "Plov Rotplerng",
+"khan": "Doun Penh",
+"settled": 1993,
+"families": 36,
+"status": "informal",
+"notified": 2010,
+"notice": "Rumor or hearsay",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Plov Rotplerng",
+"khan": "Doun Penh",
+"settled": 1993,
+"families": 35,
+"status": "informal",
+"notified": 2013,
+"notice": "Rumor or hearsay",
+"reason": "New bridge/road construction"
+},
+{
+"name": "Krom 21",
+"khan": "Meanchey",
+"settled": 1994,
+"families": 70,
+"status": "informal",
+"notified": 2011,
+"notice": "Rumor or hearsay",
+"reason": "City beautification"
+},
+{
+"name": "Tnaut Chrom 5",
+"khan": "Meanchey",
+"settled": 2008,
+"families": 18,
+"status": "informal",
+"notified": 2010,
+"notice": "Rumor or hearsay",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Peap Nhohnem Ney Komar",
+"khan": "Meanchey",
+"settled": 2006,
+"families": 20,
+"status": "informal",
+"notified": 2012,
+"notice": "Rumor or hearsay",
+"reason": "Building construction"
+},
+{
+"name": "Prek Takong 1",
+"khan": "Meanchey",
+"settled": 1994,
+"families": 14,
+"status": "informal",
+"notified": 2012,
+"notice": "Verbal relocation proposal",
+"reason": "Green space improvement"
+},
+{
+"name": "Phum Prek Tanou",
+"khan": "Meanchey",
+"settled": 1980,
+"families": 65,
+"status": "informal",
+"notified": 2011,
+"notice": "Rumor or hearsay",
+"reason": "Other/Unclear"
+},
+{
+"name": "Phum Prek Tanou",
+"khan": "Meanchey",
+"settled": 1980,
+"families": 20,
+"status": "informal",
+"notified": 2009,
+"notice": "Verbal relocation proposal",
+"reason": "City beautification"
+},
+{
+"name": "Prek Tanuo",
+"khan": "Meanchey",
+"settled": 1987,
+"families": 130,
+"status": "informal",
+"notified": 2010,
+"notice": "Rumor or hearsay",
+"reason": "Building construction"
+},
+{
+"name": "Prek Takong 1",
+"khan": "Meanchey",
+"settled": 1979,
+"families": 364,
+"status": "informal",
+"notified": 2009,
+"notice": "Rumor or hearsay",
+"reason": "Other/Unclear"
+},
+{
+"name": "Phum Prek Ta Nu 1",
+"khan": "Meanchey",
+"settled": 1979,
+"families": 350,
+"status": "informal",
+"notified": 2011,
+"notice": "Rumor or hearsay",
+"reason": "Other/Unclear"
+},
+{
+"name": "Phum Tuol Ror Ka",
+"khan": "Meanchey",
+"settled": 1981,
+"families": 270,
+"status": "informal",
+"notified": 2012,
+"notice": "Rumor or hearsay",
+"reason": "Green space improvement"
+},
+{
+"name": "Phum Tuol Ror Ka",
+"khan": "Meanchey",
+"settled": 1981,
+"families": 85,
+"status": "informal",
+"notified": 2010,
+"notice": "Verbal eviction notice",
+"reason": "Green space improvement"
+},
+{
+"name": "Moil (Sambok Chab)",
+"khan": "Meanchey",
+"settled": 1992,
+"families": 24,
+"status": "informal",
+"notified": 2008,
+"notice": "Other",
+"reason": "New bridge/road construction"
+},
+{
+"name": "Boeung Chuk",
+"khan": "Chbar Ampov",
+"settled": 1993,
+"families": 39,
+"status": "informal",
+"notified": null,
+"notice": "Verbal relocation proposal",
+"reason": "Lake filling"
+},
+{
+"name": "Deum Slaeng",
+"khan": "Chbar Ampov",
+"settled": 1979,
+"families": 230,
+"status": "informal",
+"notified": 2011,
+"notice": "Rumor or hearsay",
+"reason": "Building construction"
+},
+{
+"name": "Khroy Vot Yuon",
+"khan": "Chbar Ampov",
+"settled": 1980,
+"families": 190,
+"status": "informal",
+"notified": 2010,
+"notice": "Rumor or hearsay",
+"reason": "River bank improvement"
+},
+{
+"name": "Deomchan",
+"khan": "Chbar Ampov",
+"settled": 1980,
+"families": 150,
+"status": "informal",
+"notified": 2012,
+"notice": "Rumor or hearsay",
+"reason": "Other/Unclear"
+},
+{
+"name": "Pum Derm Makleau",
+"khan": "Chbar Ampov",
+"settled": 1980,
+"families": 167,
+"status": "informal",
+"notified": 2000,
+"notice": "Rumor or hearsay",
+"reason": "Other/Unclear"
+},
+{
+"name": "Dermslaeng",
+"khan": "Chbar Ampov",
+"settled": 2003,
+"families": 60,
+"status": "informal",
+"notified": 2010,
+"notice": "Rumor or hearsay",
+"reason": "City beautification"
+},
+{
+"name": "Pum Derm Ampil",
+"khan": "Chbar Ampov",
+"settled": 1980,
+"families": 30,
+"status": "informal",
+"notified": 1987,
+"notice": "Rumor or hearsay",
+"reason": "Other/Unclear"
+},
+{
+"name": "Phum Doemchan",
+"khan": "Chbar Ampov",
+"settled": 1985,
+"families": 110,
+"status": "informal",
+"notified": 2010,
+"notice": "Rumor or hearsay",
+"reason": "River bank improvement"
+},
+{
+"name": "Phum Chroy Bassac",
+"khan": "Chbar Ampov",
+"settled": 1980,
+"families": 11,
+"status": "informal",
+"notified": 2008,
+"notice": "Verbal eviction notice",
+"reason": "New bridge/road construction"
+},
+{
+"name": "Phum Ou AnDaung",
+"khan": "Chbar Ampov",
+"settled": 2000,
+"families": 115,
+"status": "informal",
+"notified": 2012,
+"notice": "Other",
+"reason": "City beautification"
+},
+{
+"name": "Saharkum Preah Christ Vealsbov",
+"khan": "Chbar Ampov",
+"settled": 2003,
+"families": 82,
+"status": "informal",
+"notified": 2011,
+"notice": "Other",
+"reason": "Other/Unclear"
+},
+{
+"name": "On Dong Ta Eng",
+"khan": "Chbar Ampov",
+"settled": 1992,
+"families": 50,
+"status": "informal",
+"notified": 2013,
+"notice": "Rumor or hearsay",
+"reason": "Other"
+},
+{
+"name": "Chmar Ert",
+"khan": "Chbar Ampov",
+"settled": 1982,
+"families": 24,
+"status": "informal",
+"notified": 2013,
+"notice": "Formal meeting",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Probrork Khangcherng",
+"khan": "Porsenchey",
+"settled": 1979,
+"families": 20,
+"status": "informal",
+"notified": 2011,
+"notice": "Formal meeting",
+"reason": "Other"
+},
+{
+"name": "Probrork Khangcherng",
+"khan": "Porsenchey",
+"settled": 1979,
+"families": 30,
+"status": "informal",
+"notified": 2011,
+"notice": "Formal meeting",
+"reason": "Other"
+},
+{
+"name": "Probrork Khangcherng",
+"khan": "Porsenchey",
+"settled": 1979,
+"families": 100,
+"status": "informal",
+"notified": 2011,
+"notice": "Formal meeting",
+"reason": "Other"
+},
+{
+"name": "Chamkaovleok",
+"khan": "Porsenchey",
+"settled": 2006,
+"families": 50,
+"status": "informal",
+"notified": 2013,
+"notice": "Rumor or hearsay",
+"reason": "Building construction"
+},
+{
+"name": "Tagoun",
+"khan": "Porsenchey",
+"settled": 1996,
+"families": 76,
+"status": "informal",
+"notified": 2011,
+"notice": "Formal meeting",
+"reason": "Other"
+},
+{
+"name": "Tikhak Banho",
+"khan": "Porsenchey",
+"settled": 1979,
+"families": 25,
+"status": "informal",
+"notified": 2009,
+"notice": "Formal meeting",
+"reason": "Other"
+},
+{
+"name": "Tuol Pongro Saenchey",
+"khan": "Porsenchey",
+"settled": 2000,
+"families": 160,
+"status": "informal",
+"notified": 2013,
+"notice": "Other",
+"reason": "Other"
+},
+{
+"name": "Boeung Salang",
+"khan": "Russey Keo",
+"settled": 1979,
+"families": 120,
+"status": "informal",
+"notified": 2010,
+"notice": "Formal meeting",
+"reason": "New bridge/road construction"
+},
+{
+"name": "Boeung Salang",
+"khan": "Russey Keo",
+"settled": 1979,
+"families": 80,
+"status": "informal",
+"notified": 2010,
+"notice": "Rumor or hearsay",
+"reason": "New bridge/road construction"
+},
+{
+"name": "Boeung Chuk",
+"khan": "Russey Keo",
+"settled": 1993,
+"families": 18,
+"status": "informal",
+"notified": 2010,
+"notice": "Rumor or hearsay",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Spean Kpous",
+"khan": "Russey Keo",
+"settled": 1979,
+"families": 75,
+"status": "informal",
+"notified": 2012,
+"notice": "Rumor or hearsay",
+"reason": "Building construction"
+},
+{
+"name": "Spean Kpous",
+"khan": "Russey Keo",
+"settled": 1982,
+"families": 17,
+"status": "informal",
+"notified": 2012,
+"notice": "Rumor or hearsay",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Phum Mitpheap",
+"khan": "Russey Keo",
+"settled": 1979,
+"families": 17,
+"status": "informal",
+"notified": 2011,
+"notice": "Rumor or hearsay",
+"reason": "Other"
+},
+{
+"name": "Phum Kroulkor",
+"khan": "Russey Keo",
+"settled": 1979,
+"families": 37,
+"status": "informal",
+"notified": 2009,
+"notice": "Rumor or hearsay",
+"reason": "New bridge/road construction"
+},
+{
+"name": "Phum Khur",
+"khan": "Russey Keo",
+"settled": 1979,
+"families": 26,
+"status": "informal",
+"notified": 2008,
+"notice": "Rumor or hearsay",
+"reason": "River bank improvement"
+},
+{
+"name": "Phum Kor",
+"khan": "Russey Keo",
+"settled": 1979,
+"families": 45,
+"status": "informal",
+"notified": 2011,
+"notice": "Rumor or hearsay",
+"reason": "Green space improvement"
+},
+{
+"name": "Chom Rernphal",
+"khan": "Russey Keo",
+"settled": 1979,
+"families": 92,
+"status": "informal",
+"notified": 2012,
+"notice": "Rumor or hearsay",
+"reason": "Other"
+},
+{
+"name": "Phum 3",
+"khan": "Russey Keo",
+"settled": 1980,
+"families": 160,
+"status": "informal",
+"notified": 2011,
+"notice": "Rumor or hearsay",
+"reason": "Green space improvement"
+},
+{
+"name": "Lou (Deom Por)",
+"khan": "Russey Keo",
+"settled": 1984,
+"families": 80,
+"status": "informal",
+"notified": 2012,
+"notice": "Rumor or hearsay",
+"reason": "Canal improvement"
+},
+{
+"name": "Pumlou",
+"khan": "Russey Keo",
+"settled": 1993,
+"families": 110,
+"status": "informal",
+"notified": null,
+"notice": "Verbal eviction notice",
+"reason": "Building construction"
+},
+{
+"name": "Pumlou 1, Lou1",
+"khan": "Russey Keo",
+"settled": 1979,
+"families": 60,
+"status": "informal",
+"notified": null,
+"notice": "Rumor or hearsay",
+"reason": "Green space improvement"
+},
+{
+"name": "Tuol Sangkae",
+"khan": "Russey Keo",
+"settled": 1996,
+"families": 65,
+"status": "informal",
+"notified": 2008,
+"notice": "Formal meeting",
+"reason": "New bridge/road construction"
+},
+{
+"name": "Tuol Sangkae",
+"khan": "Russey Keo",
+"settled": 1995,
+"families": 85,
+"status": "informal",
+"notified": 2011,
+"notice": "Formal meeting",
+"reason": "New bridge/road construction"
+},
+{
+"name": "Mitpheap",
+"khan": "Russey Keo",
+"settled": 1983,
+"families": 70,
+"status": "informal",
+"notified": 2010,
+"notice": "Rumor or hearsay",
+"reason": "New bridge/road construction"
+},
+{
+"name": "Yeur Trey (c)",
+"khan": "Russey Keo",
+"settled": 1979,
+"families": 88,
+"status": "informal",
+"notified": 2010,
+"notice": "Rumor or hearsay",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Borei Metapheap",
+"khan": "Russey Keo",
+"settled": 1979,
+"families": 35,
+"status": "informal",
+"notified": 2011,
+"notice": "Formal meeting",
+"reason": "Other"
+},
+{
+"name": "Tuol Sangkae",
+"khan": "Russey Keo",
+"settled": 1988,
+"families": 85,
+"status": "informal",
+"notified": 2012,
+"notice": "Rumor or hearsay",
+"reason": "New bridge/road construction"
+},
+{
+"name": "Tuol sangkae",
+"khan": "Russey Keo",
+"settled": 1989,
+"families": 90,
+"status": "informal",
+"notified": 2012,
+"notice": "Rumor or hearsay",
+"reason": "New bridge/road construction"
+},
+{
+"name": "Tuol Sangkae",
+"khan": "Russey Keo",
+"settled": 1992,
+"families": 60,
+"status": "informal",
+"notified": 2011,
+"notice": "Formal meeting",
+"reason": "New bridge/road construction"
+},
+{
+"name": "Behind Pasteur",
+"khan": "Chraoy Changvar",
+"settled": 1993,
+"families": 20,
+"status": "informal",
+"notified": 2012,
+"notice": "Rumor or hearsay",
+"reason": "City beautification"
+},
+{
+"name": "Pasteur",
+"khan": "Chraoy Changvar",
+"settled": 1980,
+"families": 320,
+"status": "informal",
+"notified": 2013,
+"notice": "Verbal relocation proposal",
+"reason": "Other"
+},
+{
+"name": "Kien Khlang",
+"khan": "Chraoy Changvar",
+"settled": 1989,
+"families": 34,
+"status": "informal",
+"notified": null,
+"notice": "Verbal eviction notice",
+"reason": "Building construction"
+},
+{
+"name": "Doeumkor 1",
+"khan": "Chraoy Changvar",
+"settled": 1979,
+"families": 15,
+"status": "informal",
+"notified": 2011,
+"notice": "Formal meeting",
+"reason": "Other"
+},
+{
+"name": "Preak Taroth",
+"khan": "Chraoy Changvar",
+"settled": 1982,
+"families": 35,
+"status": "informal",
+"notified": 2010,
+"notice": "Rumor or hearsay",
+"reason": "River bank improvement"
+},
+{
+"name": "Prek Tasek",
+"khan": "Chraoy Changvar",
+"settled": 1970,
+"families": 23,
+"status": "informal",
+"notified": 2011,
+"notice": "Formal meeting",
+"reason": "Building construction"
+},
+{
+"name": "Khtor",
+"khan": "Chraoy Changvar",
+"settled": 1980,
+"families": 30,
+"status": "informal",
+"notified": 2013,
+"notice": "Verbal eviction notice",
+"reason": "City beautification"
+},
+{
+"name": "Preak Taroth",
+"khan": "Chraoy Changvar",
+"settled": 1979,
+"families": 25,
+"status": "informal",
+"notified": 2012,
+"notice": "Rumor or hearsay",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Phum Praek Tasek",
+"khan": "Chraoy Changvar",
+"settled": 1979,
+"families": 110,
+"status": "informal",
+"notified": 2011,
+"notice": "Rumor or hearsay",
+"reason": "Other"
+},
+{
+"name": "Preak Rang",
+"khan": "Chraoy Changvar",
+"settled": 1990,
+"families": 25,
+"status": "informal",
+"notified": 2008,
+"notice": "Rumor or hearsay",
+"reason": "Other"
+},
+{
+"name": "Dey Meas",
+"khan": "Chraoy Changvar",
+"settled": 1979,
+"families": 110,
+"status": "informal",
+"notified": null,
+"notice": "Verbal eviction notice",
+"reason": "City beautification"
+},
+{
+"name": "Phum Trapang Svay, Trapaing Svay\u2010Kaksekor",
+"khan": "Sensok",
+"settled": 1992,
+"families": 90,
+"status": "informal",
+"notified": 2011,
+"notice": "Rumor or hearsay",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Krom 8",
+"khan": "Sensok",
+"settled": 1992,
+"families": 30,
+"status": "informal",
+"notified": 2005,
+"notice": "Rumor or hearsay",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Phum Tumnob (Trolok Bek)",
+"khan": "Sensok",
+"settled": 1985,
+"families": 20,
+"status": "informal",
+"notified": 2012,
+"notice": "Rumor or hearsay",
+"reason": "Other"
+},
+{
+"name": "Phum Tropang Rang Chas",
+"khan": "Sensok",
+"settled": 1992,
+"families": 500,
+"status": "informal",
+"notified": null,
+"notice": "Other",
+"reason": "Other"
+},
+{
+"name": "Phum 5 Khnorng",
+"khan": "Sensok",
+"settled": 1980,
+"families": 150,
+"status": "informal",
+"notified": null,
+"notice": "Rumor or hearsay",
+"reason": "Green space improvement"
+},
+{
+"name": "Teuk Thla2",
+"khan": "Sensok",
+"settled": 1994,
+"families": 35,
+"status": "informal",
+"notified": 2011,
+"notice": "Verbal relocation proposal",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Kroy Mongdiyal",
+"khan": "Toul Kork",
+"settled": 1986,
+"families": 55,
+"status": "informal",
+"notified": 2010,
+"notice": "Rumor or hearsay",
+"reason": "City beautification"
+},
+{
+"name": "Plov 347",
+"khan": "Toul Kork",
+"settled": 1985,
+"families": 180,
+"status": "informal",
+"notified": null,
+"notice": "Rumor or hearsay",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Krom 54",
+"khan": "Toul Kork",
+"settled": 2003,
+"families": 122,
+"status": "informal",
+"notified": null,
+"notice": "Rumor or hearsay",
+"reason": "New bridge/road construction"
+},
+{
+"name": "Phum7",
+"khan": "Toul Kork",
+"settled": 1989,
+"families": 85,
+"status": "informal",
+"notified": 2005,
+"notice": "Rumor or hearsay",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Community 102",
+"khan": "Toul Kork",
+"settled": 1988,
+"families": 87,
+"status": "informal",
+"notified": null,
+"notice": "Rumor or hearsay",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Phum 14",
+"khan": "Toul Kork",
+"settled": 1987,
+"families": 20,
+"status": "informal",
+"notified": 2011,
+"notice": "Formal meeting",
+"reason": "Canal improvement"
+},
+{
+"name": "Phum Boeng Salang",
+"khan": "Toul Kork",
+"settled": 1990,
+"families": 19,
+"status": "informal",
+"notified": 2007,
+"notice": "Formal meeting",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Chao Punheahok",
+"khan": "Chamkarmon",
+"settled": 1987,
+"families": 33,
+"status": "formal",
+"notified": 2005,
+"notice": "Formal written notice",
+"reason": "City (public) development"
+},
+{
+"name": "Vatt Thann",
+"khan": "Chamkarmon",
+"settled": 1983,
+"families": 49,
+"status": "formal",
+"notified": 2011,
+"notice": "Formal written notice",
+"reason": "Other"
+},
+{
+"name": "Samaki Rungroeung",
+"khan": "Chamkarmon",
+"settled": 1982,
+"families": 70,
+"status": "formal",
+"notified": 2010,
+"notice": "Formal written notice",
+"reason": "Canal improvement"
+},
+{
+"name": "Boeng Trabek Phum 3",
+"khan": "Chamkarmon",
+"settled": 1980,
+"families": 20,
+"status": "formal",
+"notified": 2010,
+"notice": "Formal written notice",
+"reason": "Canal improvement"
+},
+{
+"name": "Boeng Trabek Lu Tek Sahuy",
+"khan": "Chamkarmon",
+"settled": 1978,
+"families": 150,
+"status": "formal",
+"notified": 2010,
+"notice": "Formal written notice",
+"reason": "Canal improvement"
+},
+{
+"name": "Boeng Trabek",
+"khan": "Chamkarmon",
+"settled": 1983,
+"families": 36,
+"status": "formal",
+"notified": 2010,
+"notice": "Formal written notice",
+"reason": "Canal improvement"
+},
+{
+"name": "Boeng Trabek",
+"khan": "Chamkarmon",
+"settled": 1983,
+"families": 105,
+"status": "formal",
+"notified": 2010,
+"notice": "Formal written notice",
+"reason": "Canal improvement"
+},
+{
+"name": "Rous Ray, Boeng Kak",
+"khan": "Doun Penh",
+"settled": 1993,
+"families": 68,
+"status": "formal",
+"notified": null,
+"notice": "Formal written notice",
+"reason": "Other"
+},
+{
+"name": "Krom Spean",
+"khan": "Doun Penh",
+"settled": 1986,
+"families": 26,
+"status": "formal",
+"notified": 2011,
+"notice": "Formal written notice",
+"reason": "Green space improvement"
+},
+{
+"name": "Pum Prek",
+"khan": "Chbar Ampov",
+"settled": 1979,
+"families": 100,
+"status": "formal",
+"notified": 2004,
+"notice": "Formal written notice",
+"reason": "New bridge/road construction"
+},
+{
+"name": "O' Andong, Chomreun Aphiwat",
+"khan": "Chbar Ampov",
+"settled": 1989,
+"families": 87,
+"status": "formal",
+"notified": 2010,
+"notice": "Formal written notice",
+"reason": "Canal improvement"
+},
+{
+"name": "Bro Chhomvong",
+"khan": "Chbar Ampov",
+"settled": 1979,
+"families": 20,
+"status": "formal",
+"notified": null,
+"notice": "Formal written notice",
+"reason": "Canal improvement"
+},
+{
+"name": "Ta Ngov Loeu",
+"khan": "Chbar Ampov",
+"settled": 1990,
+"families": 19,
+"status": "formal",
+"notified": 2012,
+"notice": "Formal written notice",
+"reason": "Canal improvement"
+},
+{
+"name": "Steung Meanchey",
+"khan": "Meanchey",
+"settled": 1989,
+"families": 500,
+"status": "formal",
+"notified": 2010,
+"notice": "Formal written notice",
+"reason": "Canal improvement"
+},
+{
+"name": "Orn Daung 3 \u2010 4 \u2010 5 \u2010 6",
+"khan": "Porsenchey",
+"settled": 2006,
+"families": 1039,
+"status": "formal",
+"notified": 2012,
+"notice": "Formal written notice",
+"reason": "Canal improvement"
+},
+{
+"name": "Prey Chisak",
+"khan": "Porsenchey",
+"settled": 1993,
+"families": 14,
+"status": "formal",
+"notified": 2009,
+"notice": "Formal written notice",
+"reason": "City (public) development"
+},
+{
+"name": "Boeng Chouk",
+"khan": "Russey Keo",
+"settled": 1992,
+"families": 57,
+"status": "formal",
+"notified": 2010,
+"notice": "Formal written notice",
+"reason": "Other, road improvement"
+},
+{
+"name": "Lor Kombor/Stoeung Kombot",
+"khan": "Russey Keo",
+"settled": 1984,
+"families": 420,
+"status": "formal",
+"notified": 2012,
+"notice": "Formal written notice",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Chekor Thmey",
+"khan": "Russey Keo",
+"settled": 1979,
+"families": 93,
+"status": "formal",
+"notified": 2011,
+"notice": "Formal written notice",
+"reason": "Other"
+},
+{
+"name": "Mitapheap",
+"khan": "Russey Keo",
+"settled": 1985,
+"families": 48,
+"status": "formal",
+"notified": 2011,
+"notice": "Formal written notice",
+"reason": "New bridge/road construction"
+},
+{
+"name": "Phsar Touch AB",
+"khan": "Russey Keo",
+"settled": 1988,
+"families": 90,
+"status": "formal",
+"notified": 2010,
+"notice": "Formal written notice",
+"reason": "Green space improvement"
+},
+{
+"name": "Phum Samaki",
+"khan": "Russey Keo",
+"settled": 1992,
+"families": 18,
+"status": "formal",
+"notified": 2008,
+"notice": "Formal written notice",
+"reason": "Green space improvement"
+},
+{
+"name": "Klang Sang",
+"khan": "Russey Keo",
+"settled": 1999,
+"families": 25,
+"status": "formal",
+"notified": 2010,
+"notice": "Formal written notice",
+"reason": "Green space improvement"
+},
+{
+"name": "Tralork Bek",
+"khan": "Toul Kork",
+"settled": 1989,
+"families": 801,
+"status": "formal",
+"notified": 2006,
+"notice": "Formal written notice",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Phum 101",
+"khan": "Toul Kork",
+"settled": 2007,
+"families": 59,
+"status": "formal",
+"notified": null,
+"notice": "Formal written notice",
+"reason": "Existing road extension/widening"
+},
+{
+"name": "Plov Rotplerng",
+"khan": "Toul Kork",
+"settled": 1990,
+"families": 65,
+"status": "formal",
+"notified": 2011,
+"notice": "Formal written notice",
+"reason": "Existing road extension/widening"
+}
+]

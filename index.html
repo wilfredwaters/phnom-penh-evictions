@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phnom Penh Evictions</title>
+<meta name="description" content="Animated map of evictions and relocations in Phnom Penh, 1990 to 2012, from Sahmakum Teang Tnaut's records.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<style>
+:root{
+  --bg:#fff; --fg:#1d1d1f; --muted:#5f6368; --line:#d0d0d0; --panel:rgba(255,255,255,.96);
+  --ev:#f07a1a; --rel:#f2c200; --flow:#2f6fbf; --thr:#9b3fb5;
+}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,"Segoe UI",Arial,sans-serif}
+#map{position:absolute;top:0;left:0;right:0;bottom:170px}
+#panel{position:absolute;left:0;right:0;bottom:0;height:170px;background:var(--panel);border-top:1px solid var(--line);display:flex;flex-direction:column;padding:6px 16px 8px;box-sizing:border-box}
+#row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#yr{font:700 26px/1 Georgia,serif;min-width:64px}
+#slider{flex:1;min-width:160px}
+#count{color:var(--muted);font-size:13px}
+#chart{flex:1;width:100%;margin-top:4px;cursor:pointer;touch-action:none}
+button{font:13px sans-serif;padding:5px 10px;border:1px solid #888;border-radius:6px;background:#fff;color:var(--fg);cursor:pointer}
+#title{position:absolute;top:10px;left:56px;z-index:500;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:min(360px,calc(100vw - 90px));box-sizing:border-box;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+#title h1{font:700 17px/1.2 Georgia,serif;margin:0 0 2px}
+#title .sub{font-size:12px;color:var(--muted);margin:0 0 6px}
+#title .k{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;margin:4px 0}
+/* Legend entries double as layer switches. */
+#title .k button{font:12px sans-serif;padding:3px 7px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--fg)}
+#title .k button[aria-pressed="false"]{opacity:.4;text-decoration:line-through}
+.sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.sw.ev{background:var(--ev)}.sw.un{border:2px solid var(--ev);width:6px;height:6px}.sw.rel{background:none;width:auto;height:auto;border-radius:0;color:var(--rel);font-size:13px;line-height:9px;text-shadow:0 0 1px #000}.sw.thr{background:var(--thr);width:7px;height:7px}
+.sw.fl{width:14px;height:3px;border-radius:2px;background:var(--flow)}
+#list{max-height:26vh;overflow:auto;margin-top:6px;border-top:1px solid var(--line);padding-top:4px;font-size:12.5px}
+#list .hd{font:600 11px sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:2px 0}
+#list button{display:block;width:100%;text-align:left;border:0;border-radius:4px;padding:3px 4px;background:transparent;font:12.5px/1.35 -apple-system,"Segoe UI",Arial,sans-serif}
+#list button:hover,#list button:focus{background:rgba(0,0,0,.06)}
+#list .n{font-weight:600}
+#list .m{color:var(--muted)}
+#about{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;padding:16px}
+#about .box{background:var(--bg);color:var(--fg);max-width:680px;max-height:85vh;overflow:auto;border-radius:10px;padding:18px 22px;box-shadow:0 4px 24px rgba(0,0,0,.3)}
+#about h2{font:700 20px Georgia,serif;margin:0 0 8px}#about h3{font-size:15px;margin:16px 0 4px}
+.leaflet-popup-content{font-size:13px;max-height:260px;overflow:auto}
+.lbl{color:var(--muted)}
+.star{color:var(--rel);text-align:center;line-height:1;text-shadow:0 0 1px #000,0 0 1px #000;cursor:pointer}
+.star.old{opacity:.75}.star.none{color:#9aa0a6;text-shadow:none;opacity:.7}
+.nm-tip{background:rgba(255,255,255,.85);border:0;box-shadow:none;padding:0 3px;font:600 11px sans-serif;color:#222}
+.nm-tip:before{display:none}
+/* Phone: map and timeline stay pinned at the top; legend and the
+   year's event list scroll underneath, off the map. */
+@media (max-width:700px){
+  html,body{height:auto}
+  body{display:flex;flex-direction:column}
+  #map{position:sticky;top:0;bottom:auto;height:45vh;height:45svh;flex:none;order:1;z-index:1100}
+  #panel{position:sticky;top:45vh;top:45svh;height:160px;flex:none;order:2;z-index:1100;background:var(--bg);padding:6px 16px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  #yr{font-size:22px;min-width:52px}
+  #count{font-size:12px;line-height:1.3}
+  #chart{min-height:0}
+  #title{position:static;order:3;width:auto;border:0;border-radius:0;box-shadow:none;background:var(--bg);padding:12px 16px 24px}
+  #list{max-height:none}
+  #title .k button,#play,#aboutBtn{min-height:36px}
+  #about{z-index:2000}
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#17181b;--fg:#e8e8ea;--muted:#a0a3a8;--line:#3a3b40;--panel:rgba(23,24,27,.95)}
+  :root:not([data-theme="light"]) button{background:#26272b;color:var(--fg);border-color:#555}
+  :root:not([data-theme="light"]) #title .k button,:root:not([data-theme="light"]) #list button{background:transparent}
+}
+:root[data-theme="dark"]{--bg:#17181b;--fg:#e8e8ea;--muted:#a0a3a8;--line:#3a3b40;--panel:rgba(23,24,27,.95)}
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="title">
+  <h1>Phnom Penh Evictions</h1>
+  <p class="sub">Over 29,700 families evicted from the city's informal settlements, 1990&ndash;2012, the relocation sites many were sent to, and 12,000 more families under threat by 2014.</p>
+  <div class="k" title="Click to show or hide">
+    <button data-k="ev" aria-pressed="true"><i class="sw ev"></i>Evicted settlement</button>
+    <button data-k="un" aria-pressed="true"><i class="sw un"></i>Unverified</button>
+    <button data-k="rel" aria-pressed="true"><i class="sw rel">&#9733;</i>Relocation site</button>
+    <button data-k="thr" aria-pressed="true"><i class="sw thr"></i>Threat of eviction</button>
+    <button data-k="fl" aria-pressed="true"><i class="sw fl"></i>Move</button>
+    <button id="aboutBtn">About</button>
+  </div>
+  <div id="list" aria-live="polite"></div>
+</div>
+
+<div id="panel">
+  <div id="row">
+    <button id="play" aria-label="Play">&#9654; Play</button>
+    <span id="yr">1990</span>
+    <input id="slider" type="range" min="1990" max="2014" value="1990" aria-label="Year">
+    <span id="count"></span>
+  </div>
+  <svg id="chart" role="img" aria-label="Families evicted per year (above; blue part went to a known relocation site) and families newly under threat of eviction (below)"></svg>
+</div>
+
+<div id="about" role="dialog" aria-modal="true"><div class="box">
+  <h2>About this map</h2>
+  <p>Since 1990, tens of thousands of families have been evicted from informal settlements in central Phnom Penh, mostly for development, beautification and road projects, sometimes after fires. Many were trucked to relocation sites on the city's edge, often 15&ndash;25 km away, with poor infrastructure and few jobs nearby. This map replays those moves year by year.</p>
+
+  <h3>How to read it</h3>
+  <ul>
+    <li><b>Orange discs</b> are evicted settlements, sized by families displaced. The year's evictions are bright and named; earlier ones fade.</li>
+    <li><b>Blue lines</b> run from an evicted settlement to the relocation site its families were sent to, thicker for more families. They are drawn in the year of the eviction.</li>
+    <li><b>Yellow stars</b> are relocation sites, growing with the families sent there. Grey stars have no eviction linked to them in STT's record. A blue ring at a star means the record names the site but not a mapped settlement of origin.</li>
+    <li><b>Hollow orange circles</b> are evictions STT recorded but could not verify.</li>
+    <li><b>Purple dots</b> are settlements under threat of eviction in 2014, shown from the year families were first told. Formal threats came in writing; informal ones by word of mouth, rumor or a verbal proposal.</li>
+    <li>The chart counts families evicted per year above the line (blue: sent to a known relocation site) and families newly under threat below it.</li>
+  </ul>
+
+  <h3>Data</h3>
+  <ul>
+    <li><b>Evictions and destinations:</b> Sahmakum Teang Tnaut (STT), <a href="https://data.opendevelopmentmekong.net/dataset/32c30dbb-6f70-4ad2-bac7-e456621da006" target="_blank" rel="noopener">Facts &amp; Figures 23: Phnom Penh's history of displacement, 1990&ndash;2014</a> (Dec 2014). One row per settlement and year, with families displaced, what happened and where people were moved. STT compiled it from its own surveys and from URC, COHRE, LICADHO, HRTF, USAID, Bridges Across Borders, the Phnom Penh Post, the Cambodia Daily and Xinhua.</li>
+    <li><b>Locations:</b> read from the three maps in the same publication (evicted settlements verified and unverified, and relocation sites; WGS 84 / UTM 48N), by matching each numbered symbol to its grid position.</li>
+    <li><b>Threats of eviction:</b> STT, <a href="https://data.opendevelopmentmekong.net/dataset/5d99d328-e39f-4143-bb5e-9f1f4ad223f9" target="_blank" rel="noopener">Facts &amp; Figures 24: Communities under threat of eviction</a> (Dec 2014): 132 settlements, 12,133 families, with the year each was notified, how and why. Located from the publication's two maps the same way.</li>
+    <li><b>Relocation sites:</b> STT, <a href="https://data.opendevelopmentmekong.net/dataset/d4a7c0de-ff22-4552-9bd5-185b11105bca" target="_blank" rel="noopener">Resettling Phnom Penh: 54 and counting?</a> (Facts &amp; Figures 21, Dec 2012), which surveyed all 54 sites.</li>
+    <li>Base map: Esri World Light Gray Canvas (Esri, HERE, Garmin, &copy; OpenStreetMap contributors).</li>
+  </ul>
+
+  <h3>Limits</h3>
+  <ul>
+    <li>STT calls its record "not exhaustive". It counts families, not people; at roughly five people per family, 29,700 families is about 150,000 people.</li>
+    <li>Positions are read off printed maps at 1:100,000 to 1:140,000 and are good to a few hundred meters, not to the house.</li>
+    <li><span id="unplaced"></span></li>
+    <li>Where a record names several sites without counts, families are split evenly between them. A few site names are matched by judgment (noted in the popups). Families sent outside the mapped area, such as 99 families moved 150 km to Sihanoukville province in 1998, have no arc.</li>
+    <li>Many relocated families later left the sites, so arrivals are not current populations.</li>
+    <li>6 of the 132 threatened settlements have no point on STT's maps (four in 7 Makara, two at Boeng Trabek) and are not shown. Thirteen with no notification year appear in 2014.</li>
+  </ul>
+  <p>The colors follow the animation Wil Waters made in 2012 at the end of a 10-month Engineers Without Borders placement with STT, cleaning STT's eviction records and building them into a database. That database is lost; this map rebuilds the record from STT's later publications.</p>
+  <p>Map by Wil Waters. Code and data: <a href="https://github.com/wilfredwaters/phnom-penh-evictions" target="_blank" rel="noopener">github.com/wilfredwaters/phnom-penh-evictions</a>.</p>
+  <p><button id="closeAbout">Close</button></p>
+</div></div>
+
+<script>
+// Phnom Penh evictions and relocations over time. Data: data.js (tools/build.py).
+//
+//   evicted settlement (red) ──arc──▶ relocation site (blue)
+//            ▲                              ▲
+//            └──── drawn for events up to the slider year;
+//                  this year's arcs animate in, older ones fade
+(function(){
+var YEAR_MIN = 1990, YEAR_MAX = 2014;
+var PLAY_MS = 2400;        // per year while playing
+var DRAW_MS = 1500;        // arc draw-in time
+var ARC_STEPS = 32;        // points per arc
+var ARC_BEND = 0.22;       // arc height as a share of its length
+var R_SCALE = 0.55;        // circle radius = sqrt(families) * R_SCALE
+var R_MIN = 3;
+var PHONE_W = 700, PHONE_LABELS = 3; // phone layout width; labels shown there
+var COL = {ev:'#f07a1a', rel:'#f2c200', flow:'#2f6fbf', thr:'#9b3fb5', site:'#8a8f98'};
+
+// data.js row layouts (see tools/build.py).
+var E = {year:0, name:1, khan:2, fam:3, origin:4, dest:5, note:6, src:7, status:8};
+var S = {lat:0, lon:1, name:2, khan:3};
+// STT publications behind every record, linked from the popups.
+var DOCS = {
+  ff23:'<a href="https://data.opendevelopmentmekong.net/dataset/32c30dbb-6f70-4ad2-bac7-e456621da006" target="_blank" rel="noopener">STT Facts &amp; Figures 23 (Dec 2014)</a>',
+  ff24:'<a href="https://data.opendevelopmentmekong.net/dataset/5d99d328-e39f-4143-bb5e-9f1f4ad223f9" target="_blank" rel="noopener">STT Facts &amp; Figures 24 (Dec 2014)</a>',
+  ff21:'<a href="https://data.opendevelopmentmekong.net/dataset/d4a7c0de-ff22-4552-9bd5-185b11105bca" target="_blank" rel="noopener">STT Facts &amp; Figures 21 (Dec 2012)</a>'
+};
+var T = {lat:0, lon:1, name:2, khan:3, fam:4, year:5, formal:6, notice:7, reason:8, settled:9};
+var STAR_MIN = 12, STAR_SCALE = 0.45; // star size in px = STAR_MIN + sqrt(families) * STAR_SCALE
+
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function $(id){ return document.getElementById(id); }
+function fmt(n){ return n == null ? 'unknown' : n.toLocaleString('en-US'); }
+function rad(f){ return Math.max(R_MIN, Math.sqrt(f || 0) * R_SCALE); }
+function ll(id){ var s = SITES[id]; return [s[S.lat], s[S.lon]]; }
+
+var dated = EVENTS.filter(function(e){ return e[E.year] != null; });
+
+// --- Map ------------------------------------------------------------
+
+var canvas = L.canvas({padding:.3});
+var map = L.map('map', {renderer:canvas, zoomSnap:.25});
+var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+var gray = L.tileLayer(ESRI + 'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {maxZoom:16,
+  attribution:'Esri, HERE, Garmin, &copy; OpenStreetMap contributors | Data: Sahmakum Teang Tnaut'}).addTo(map);
+L.control.layers({
+  'Light gray': gray,
+  'Streets': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; OpenStreetMap contributors | Data: Sahmakum Teang Tnaut'}),
+  'Satellite': L.tileLayer(ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, attribution:'Esri, Maxar, Earthstar Geographics | Data: Sahmakum Teang Tnaut'})
+}, null, {position:'topright'}).addTo(map);
+
+map.fitBounds(L.latLngBounds(Object.keys(SITES).map(ll)), {padding:[20,20]});
+
+var layers = {thr:L.layerGroup().addTo(map), fl:L.layerGroup().addTo(map), un:L.layerGroup().addTo(map), ev:L.layerGroup().addTo(map), rel:L.layerGroup().addTo(map)};
+var on = {ev:true, un:true, rel:true, fl:true, thr:true};
+
+// Quadratic Bézier from a to b, bent to the right of travel, in lat/lng.
+function arc(a, b){
+  var dy = b[0] - a[0], dx = b[1] - a[1];
+  var c = [(a[0] + b[0]) / 2 - dx * ARC_BEND, (a[1] + b[1]) / 2 + dy * ARC_BEND];
+  var pts = [];
+  for (var i = 0; i <= ARC_STEPS; i++){
+    var t = i / ARC_STEPS, u = 1 - t;
+    pts.push([u*u*a[0] + 2*u*t*c[0] + t*t*b[0], u*u*a[1] + 2*u*t*c[1] + t*t*b[1]]);
+  }
+  return pts;
+}
+
+// --- Popups ---------------------------------------------------------
+
+function destText(e){
+  var d = e[E.dest].map(function(x){ return esc(SITES[x[0]][S.name]) + (e[E.dest].length > 1 ? ' (' + fmt(x[1]) + ')' : ''); });
+  return d.length ? 'Moved to ' + d.join(', ') : '';
+}
+
+function eventLine(e){
+  var bits = ['<b>' + (e[E.year] || 'Year unknown') + '</b>: ' + fmt(e[E.fam]) + ' families'];
+  if (e[E.status] === 'u'){ bits.push('<i>unverified</i>'); }
+  var dt = destText(e);
+  if (dt){ bits.push(dt); }
+  if (e[E.note]){ bits.push(esc(e[E.note])); }
+  return '<div style="margin-top:4px">' + bits.join('. ') + '. <span class="lbl">Source: ' + esc(e[E.src]) + ', compiled in ' + DOCS.ff23 + '</span></div>';
+}
+
+function originPopup(id){
+  var s = SITES[id];
+  var evs = EVENTS.filter(function(e){ return e[E.origin] === id; });
+  return '<b>' + esc(s[S.name]) + '</b><br><span class="lbl">Khan ' + esc(s[S.khan]) + '</span>' + evs.map(eventLine).join('');
+}
+
+function sitePopup(id){
+  var s = SITES[id];
+  var rows = [];
+  EVENTS.forEach(function(e){
+    e[E.dest].forEach(function(d){
+      if (d[0] !== id){ return; }
+      var from = e[E.origin] ? SITES[e[E.origin]][S.name] : e[E.name] + ' (origin not mapped)';
+      rows.push('<div style="margin-top:4px"><b>' + e[E.year] + '</b>: ' + fmt(d[1]) + ' families from ' + esc(from) + (e[E.note] ? '. <span class="lbl">' + esc(e[E.note]) + '</span>' : '') + '</div>');
+    });
+  });
+  return '<b>' + esc(s[S.name]) + '</b><br><span class="lbl">Relocation site</span>' +
+    (rows.length ? rows.join('') : '<div style="margin-top:4px" class="lbl">No eviction in the STT record is linked to this site.</div>') +
+    '<div class="lbl" style="margin-top:4px">Sources: ' + DOCS.ff21 + ' (site survey), ' + DOCS.ff23 + ' (moves)</div>';
+}
+
+// --- Draw state for a year ------------------------------------------
+
+var year = 1990, anim = null, animStart = 0;
+
+// Families per origin / destination for events up to y.
+function totals(y){
+  var o = {}, d = {}, oNow = {}, dNow = {};
+  dated.forEach(function(e){
+    if (e[E.year] > y){ return; }
+    var now = e[E.year] === y;
+    if (e[E.origin]){
+      o[e[E.origin]] = (o[e[E.origin]] || 0) + (e[E.fam] || 0);
+      if (now){ oNow[e[E.origin]] = true; }
+    }
+    e[E.dest].forEach(function(x){
+      d[x[0]] = (d[x[0]] || 0) + (x[1] || 0);
+      if (now){ dNow[x[0]] = true; }
+    });
+  });
+  return {o:o, d:d, oNow:oNow, dNow:dNow};
+}
+
+function drawSites(y){
+  layers.ev.clearLayers(); layers.un.clearLayers(); layers.rel.clearLayers();
+  var t = totals(y);
+
+  // Relocation sites: grey dot until first arrival, then blue by arrivals.
+  Object.keys(SITES).forEach(function(id){
+    if (id[0] !== 'R'){ return; }
+    var n = t.d[id], now = t.dNow[id];
+    var px = n ? Math.round(STAR_MIN + Math.sqrt(n) * STAR_SCALE) : 9;
+    var icon = L.divIcon({className:'', iconSize:[px, px], iconAnchor:[px / 2, px / 2],
+      html:'<div class="star' + (n ? (now ? '' : ' old') : ' none') + '" style="font-size:' + px + 'px">&#9733;</div>'});
+    L.marker(ll(id), {icon:icon, keyboard:false})
+      .bindPopup(function(){ return sitePopup(id); }, {maxWidth:300})
+      .bindTooltip(SITES[id][S.name])
+      .addTo(layers.rel);
+  });
+
+  // Name labels for this year's evictions; phones get only the largest few.
+  var labelled = {}, nowIds = Object.keys(t.oNow).sort(function(a, b){ return (t.o[b] || 0) - (t.o[a] || 0); });
+  nowIds.slice(0, window.innerWidth <= PHONE_W ? PHONE_LABELS : nowIds.length).forEach(function(id){ labelled[id] = true; });
+
+  // Evicted settlements, by first appearance up to y.
+  Object.keys(t.o).forEach(function(id){
+    var unv = id[0] === 'U', now = t.oNow[id];
+    var r = unv && !t.o[id] ? 4 : rad(t.o[id]);
+    var style = unv ? {radius:r, color:COL.ev, weight:1.5, dashArray:'3 2', fillOpacity:0, opacity:now ? 1 : .55}
+                    : {radius:r, color:'#fff', weight:1, fillColor:COL.ev, fillOpacity:now ? .9 : .4};
+    L.circleMarker(ll(id), style)
+      .bindPopup(function(){ return originPopup(id); }, {maxWidth:300})
+      .bindTooltip(SITES[id][S.name], labelled[id] ? {permanent:true, direction:'right', className:'nm-tip', offset:[r, 0]} : {})
+      .addTo(unv ? layers.un : layers.ev);
+  });
+
+  drawThreats(y);
+}
+
+// Threats of eviction (F&F 24) appear in the year families were notified.
+// Threats with no notification year, or notified after 2014, appear in 2014.
+function drawThreats(y){
+  layers.thr.clearLayers();
+  THREATS.forEach(function(h){
+    var yr = h[T.year] == null ? YEAR_MAX : Math.min(h[T.year], YEAR_MAX);
+    if (yr > y){ return; }
+    L.circleMarker([h[T.lat], h[T.lon]], {radius:Math.max(2.5, Math.sqrt(h[T.fam]) * .3), color:'#fff', weight:.8,
+        fillColor:COL.thr, fillOpacity:yr === y ? .95 : .6})
+      .bindPopup(threatPopup(h), {maxWidth:280})
+      .bindTooltip(h[T.name])
+      .addTo(layers.thr);
+  });
+}
+
+function threatPopup(h){
+  return '<b>' + esc(h[T.name]) + '</b><br><span class="lbl">Khan ' + esc(h[T.khan]) + ' \u00b7 under ' + (h[T.formal] === 'f' ? 'formal' : 'informal') + ' threat of eviction</span>' +
+    '<div style="margin-top:4px">' + fmt(h[T.fam]) + ' families, settled ' + h[T.settled] + '. Notified ' + (h[T.year] || 'year unknown') +
+    (h[T.notice] ? ' (' + esc(h[T.notice].toLowerCase()) + ')' : '') + '. Reason given: ' + esc(h[T.reason] || 'unknown') + '.</div>' +
+    '<div class="lbl" style="margin-top:4px">Source: ' + DOCS.ff24 + '</div>';
+}
+
+// Past arcs are drawn once, faint; this year's arcs animate in.
+function drawFlows(y, progress){
+  layers.fl.clearLayers();
+  dated.forEach(function(e){
+    if (e[E.year] > y){ return; }
+    var now = e[E.year] === y;
+    e[E.dest].forEach(function(d){
+      var b = ll(d[0]);
+      var w = Math.max(1, Math.sqrt(d[1] || 1) / 6);
+      if (!e[E.origin]){
+        // Origin not mapped: a ring around the destination instead of an arc.
+        if (now){
+          L.circleMarker(b, {radius:rad(d[1]) + 4 + 10 * (1 - progress), color:COL.flow, weight:2, fill:false, opacity:progress, interactive:false}).addTo(layers.fl);
+        }
+        return;
+      }
+      var pts = arc(ll(e[E.origin]), b);
+      if (!now){
+        L.polyline(pts, {color:COL.flow, weight:w, opacity:.18, interactive:false}).addTo(layers.fl);
+        return;
+      }
+      var k = Math.max(1, Math.round(progress * ARC_STEPS));
+      L.polyline(pts.slice(0, k + 1), {color:COL.flow, weight:w + .5, opacity:.9, interactive:false}).addTo(layers.fl);
+      if (progress < 1){
+        L.circleMarker(pts[k], {radius:3, color:'#fff', weight:1, fillColor:COL.flow, fillOpacity:1, interactive:false}).addTo(layers.fl);
+      }
+    });
+  });
+}
+
+function animate(){
+  var p = Math.min(1, (performance.now() - animStart) / DRAW_MS);
+  drawFlows(year, p);
+  anim = p < 1 ? requestAnimationFrame(animate) : null;
+}
+
+function setYear(y){
+  year = Math.max(YEAR_MIN, Math.min(YEAR_MAX, y));
+  $('slider').value = year;
+  $('yr').textContent = year;
+  drawSites(year);
+  if (anim){ cancelAnimationFrame(anim); }
+  animStart = performance.now();
+  anim = requestAnimationFrame(animate);
+  showCount();
+  showList();
+  markChart();
+}
+
+// --- Panel text and the year's list ---------------------------------
+
+function showCount(){
+  var n = 0, cum = 0;
+  dated.forEach(function(e){
+    if (e[E.status] !== 'v' || e[E.year] > year){ return; }
+    cum += e[E.fam] || 0;
+    if (e[E.year] === year){ n += e[E.fam] || 0; }
+  });
+  var thr = THREATS.reduce(function(a, h){ return a + ((h[T.year] == null ? YEAR_MAX : Math.min(h[T.year], YEAR_MAX)) <= year ? h[T.fam] : 0); }, 0);
+  $('count').textContent = fmt(n) + ' families evicted in ' + year + ' · ' + fmt(cum) + ' since 1990' + (thr ? ' · ' + fmt(thr) + ' under threat' : '');
+}
+
+function showList(){
+  var evs = dated.filter(function(e){ return e[E.year] === year; });
+  var html = '<div class="hd">' + year + ': ' + (evs.length ? evs.length + ' recorded evictions' : 'no recorded evictions') + '</div>';
+  evs.forEach(function(e, i){
+    var dt = destText(e);
+    html += '<button data-i="' + EVENTS.indexOf(e) + '"><span class="n">' + esc(e[E.name]) + '</span> <span class="m">' + esc(e[E.khan]) +
+      ' · ' + fmt(e[E.fam]) + ' families' + (e[E.status] === 'u' ? ' · unverified' : '') + (dt ? ' · ' + dt : '') + (e[E.origin] ? '' : ' · location not mapped') + '</span></button>';
+  });
+  $('list').innerHTML = html;
+}
+
+// Clicking a list entry opens the matching mark's popup.
+$('list').addEventListener('click', function(ev){
+  var b = ev.target.closest('button[data-i]');
+  if (!b){ return; }
+  var e = EVENTS[+b.dataset.i];
+  var id = e[E.origin] || (e[E.dest][0] && e[E.dest][0][0]);
+  if (!id){ return; }
+  L.popup({maxWidth:300}).setLatLng(ll(id)).setContent(e[E.origin] ? originPopup(id) : sitePopup(id)).openOn(map);
+});
+
+// --- Chart: families per year, blue part to a known site ------------
+
+var svg = $('chart'), NS = 'http://www.w3.org/2000/svg';
+var perYear = {};
+for (var y0 = YEAR_MIN; y0 <= YEAR_MAX; y0++){ perYear[y0] = {all:0, moved:0, thr:0}; }
+THREATS.forEach(function(h){
+  var y = Math.max(YEAR_MIN, h[T.year] || 0);
+  if (h[T.year] != null && y <= YEAR_MAX){ perYear[y].thr += h[T.fam]; }
+});
+dated.forEach(function(e){
+  if (e[E.status] !== 'v'){ return; }
+  perYear[e[E.year]].all += e[E.fam] || 0;
+  e[E.dest].forEach(function(d){ perYear[e[E.year]].moved += d[1] || 0; });
+});
+
+function el(tag, attrs){ var n = document.createElementNS(NS, tag); for (var k in attrs){ n.setAttribute(k, attrs[k]); } return n; }
+
+function drawChart(){
+  var w = svg.clientWidth, h = svg.clientHeight;
+  if (!w || !h){ return; }
+  svg.innerHTML = '';
+  var pad = {l:4, r:4, t:4, b:14};
+  var n = YEAR_MAX - YEAR_MIN + 1, bw = (w - pad.l - pad.r) / n;
+  // Evictions above a baseline at 70% of the height, threats below it, one scale.
+  var max = Math.max.apply(null, Object.keys(perYear).map(function(k){ return Math.max(perYear[k].all, perYear[k].thr / .43); }));
+  var base = pad.t + (h - pad.t - pad.b) * .7;
+  var sy = function(v){ return (base - pad.t) * v / max; };
+  var fg = getComputedStyle(document.body).color;
+
+  for (var y = YEAR_MIN; y <= YEAR_MAX; y++){
+    var x = pad.l + (y - YEAR_MIN) * bw, p = perYear[y];
+    svg.appendChild(el('rect', {x:x + 1, width:Math.max(1, bw - 2), y:base - sy(p.all), height:sy(p.all), fill:COL.ev, opacity:.8}));
+    svg.appendChild(el('rect', {x:x + 1, width:Math.max(1, bw - 2), y:base - sy(p.moved), height:sy(p.moved), fill:COL.flow}));
+    svg.appendChild(el('rect', {x:x + 1, width:Math.max(1, bw - 2), y:base, height:sy(p.thr), fill:COL.thr, opacity:.85}));
+    if ((y - YEAR_MIN) % (bw < 26 ? 5 : 2) === 0){
+      var t = el('text', {x:x + bw / 2, y:h - 2, 'text-anchor':'middle', 'font-size':10, fill:fg});
+      t.textContent = y;
+      svg.appendChild(t);
+    }
+  }
+  var peak = el('text', {x:w - pad.r, y:pad.t + 9, 'text-anchor':'end', 'font-size':10, fill:fg, opacity:.7});
+  peak.textContent = w > 600 ? 'families evicted per year (blue: sent to a known relocation site); below: families newly under threat' : 'evicted above, threatened below';
+  svg.appendChild(peak);
+  svg.appendChild(el('rect', {id:'cur', y:0, height:h - pad.b, fill:'none', stroke:fg, 'stroke-width':1.5, rx:2}));
+  markChart();
+}
+
+function markChart(){
+  var c = svg.querySelector('#cur');
+  if (!c){ return; }
+  var bw = (svg.clientWidth - 8) / (YEAR_MAX - YEAR_MIN + 1);
+  c.setAttribute('x', 4 + (year - YEAR_MIN) * bw);
+  c.setAttribute('width', bw);
+}
+
+function chartYear(ev){
+  var r = svg.getBoundingClientRect();
+  var bw = (r.width - 8) / (YEAR_MAX - YEAR_MIN + 1);
+  setYear(YEAR_MIN + Math.floor((ev.clientX - r.left - 4) / bw));
+}
+svg.addEventListener('pointerdown', function(ev){ stop(); chartYear(ev); svg.setPointerCapture(ev.pointerId); });
+svg.addEventListener('pointermove', function(ev){ if (ev.buttons){ chartYear(ev); } });
+window.addEventListener('resize', drawChart);
+if (window.ResizeObserver){ new ResizeObserver(drawChart).observe(svg); }
+
+// --- Controls -------------------------------------------------------
+
+var timer = null;
+function stop(){ clearInterval(timer); timer = null; $('play').innerHTML = '&#9654; Play'; $('play').setAttribute('aria-label', 'Play'); }
+$('play').addEventListener('click', function(){
+  if (timer){ stop(); return; }
+  if (year >= YEAR_MAX){ setYear(YEAR_MIN); }
+  $('play').innerHTML = '&#10074;&#10074; Pause'; $('play').setAttribute('aria-label', 'Pause');
+  timer = setInterval(function(){
+    if (year >= YEAR_MAX){ stop(); return; }
+    setYear(year + 1);
+  }, PLAY_MS);
+});
+$('slider').addEventListener('input', function(){ stop(); setYear(+this.value); });
+
+document.querySelectorAll('#title .k button[data-k]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var k = b.dataset.k;
+    on[k] = !on[k];
+    b.setAttribute('aria-pressed', on[k]);
+    if (on[k]){ layers[k].addTo(map); } else { map.removeLayer(layers[k]); }
+  });
+});
+
+$('aboutBtn').addEventListener('click', function(){ $('about').style.display = 'flex'; });
+$('closeAbout').addEventListener('click', function(){ $('about').style.display = 'none'; });
+$('about').addEventListener('click', function(ev){ if (ev.target === this){ this.style.display = 'none'; } });
+document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape'){ $('about').style.display = 'none'; } });
+
+// About: what is not on the map.
+var noLoc = EVENTS.filter(function(e){ return e[E.status] === 'v' && !e[E.origin] && !e[E.dest].length; });
+var noLocFam = noLoc.reduce(function(a, e){ return a + (e[E.fam] || 0); }, 0);
+var undated = EVENTS.filter(function(e){ return e[E.year] == null; }).length;
+$('unplaced').textContent = noLoc.length + ' verified evictions (' + fmt(noLocFam) + ' families) have no location or destination on STT\'s maps, so they appear in the year list and the chart but not on the map. ' +
+  undated + ' unverified evictions with no year are left off the timeline.';
+
+// A year in the URL hash (#2006) opens the map at that year.
+drawChart();
+setYear(parseInt(location.hash.slice(1), 10) || YEAR_MIN);
+})();
+</script>
+</body>
+</html>

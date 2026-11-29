@@ -125,7 +125,7 @@ button{font:13px sans-serif;padding:5px 10px;border:1px solid #888;border-radius
     <li>STT calls its record "not exhaustive". It counts families, not people; at roughly five people per family, 29,700 families is about 150,000 people.</li>
     <li>Positions are read off printed maps at 1:100,000 to 1:140,000 and are good to a few hundred meters, not to the house.</li>
     <li><span id="unplaced"></span></li>
-    <li>Where a record names several sites without counts, families are split evenly between them. A few site names are matched by judgment (noted in the popups). Families sent outside the mapped area, such as 99 families moved 150 km to Sihanoukville province in 1998, have no arc.</li>
+    <li>Where a record names several sites without counts, families are split evenly between them. A few site names are matched by judgment (noted in the popups). Monorom 1, where 99 Bassac families were moved in 1998, lies 150 km away in Preah Sihanouk province; its point is the Mong Reththy plantation in OpenStreetMap, so it is approximate. Zoom out to see it.</li>
     <li>Many relocated families later left the sites, so arrivals are not current populations.</li>
     <li>6 of the 132 threatened settlements have no point on STT's maps (four in 7 Makara, two at Boeng Trabek) and are not shown. Thirteen with no notification year appear in 2014.</li>
   </ul>
@@ -159,6 +159,10 @@ var S = {lat:0, lon:1, name:2, khan:3};
 var DOCS = {
   ff23:'<a href="https://data.opendevelopmentmekong.net/dataset/32c30dbb-6f70-4ad2-bac7-e456621da006" target="_blank" rel="noopener">STT Facts &amp; Figures 23 (Dec 2014)</a>',
   ff24:'<a href="https://data.opendevelopmentmekong.net/dataset/5d99d328-e39f-4143-bb5e-9f1f4ad223f9" target="_blank" rel="noopener">STT Facts &amp; Figures 24 (Dec 2014)</a>',
+  monorom:'<a href="https://data.opendevelopmentmekong.net/dataset/32c30dbb-6f70-4ad2-bac7-e456621da006" target="_blank" rel="noopener">STT Facts &amp; Figures 23</a> (the move), ' +
+    '<a href="https://www.wrm.org.uy/bulletin-articles/oil-palm-plantation-in-cambodia" target="_blank" rel="noopener">World Rainforest Movement (2000)</a> (Monorom 1), ' +
+    '<a href="https://rspo.org/file/acop2013/submissions/MONG%20RETHTHY%20INVESTMENT%20CAMBODIA%20OIL%20PALM%20CO,%20LTD%20(MRICOP).pdf" target="_blank" rel="noopener">RSPO filing (2013)</a> (village and commune), ' +
+    '<a href="https://www.openstreetmap.org/?mlat=10.83886&amp;mlon=103.7898#map=12/10.83886/103.7898" target="_blank" rel="noopener">OpenStreetMap</a> (plantation location)',
   ff21:'<a href="https://data.opendevelopmentmekong.net/dataset/d4a7c0de-ff22-4552-9bd5-185b11105bca" target="_blank" rel="noopener">STT Facts &amp; Figures 21 (Dec 2012)</a>'
 };
 var T = {lat:0, lon:1, name:2, khan:3, fam:4, year:5, formal:6, notice:7, reason:8, settled:9};
@@ -185,7 +189,10 @@ L.control.layers({
   'Satellite': L.tileLayer(ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, attribution:'Esri, Maxar, Earthstar Geographics | Data: Sahmakum Teang Tnaut'})
 }, null, {position:'topright'}).addTo(map);
 
-map.fitBounds(L.latLngBounds(Object.keys(SITES).map(ll)), {padding:[20,20]});
+// Open on Phnom Penh: sites far outside the city (R55, Monorom 1, 150 km away)
+// stay reachable along their line but don't widen the opening view.
+var FAR = {R55:true};
+map.fitBounds(L.latLngBounds(Object.keys(SITES).filter(function(id){ return !FAR[id]; }).map(ll)), {padding:[20,20]});
 
 var layers = {thr:L.layerGroup().addTo(map), fl:L.layerGroup().addTo(map), un:L.layerGroup().addTo(map), ev:L.layerGroup().addTo(map), rel:L.layerGroup().addTo(map)};
 var on = {ev:true, un:true, rel:true, fl:true, thr:true};
@@ -236,7 +243,7 @@ function sitePopup(id){
   });
   return '<b>' + esc(s[S.name]) + '</b><br><span class="lbl">Relocation site</span>' +
     (rows.length ? rows.join('') : '<div style="margin-top:4px" class="lbl">No eviction in the STT record is linked to this site.</div>') +
-    '<div class="lbl" style="margin-top:4px">Sources: ' + DOCS.ff21 + ' (site survey), ' + DOCS.ff23 + ' (moves)</div>';
+    '<div class="lbl" style="margin-top:4px">Sources: ' + (id === 'R55' ? DOCS.monorom : DOCS.ff21 + ' (site survey), ' + DOCS.ff23 + ' (moves)') + '</div>';
 }
 
 // --- Draw state for a year ------------------------------------------

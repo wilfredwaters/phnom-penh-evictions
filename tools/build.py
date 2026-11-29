@@ -22,6 +22,11 @@ DATA = ROOT / "data"
 # Penh; Sambok Chap is south, on Tonle Bassac).
 EXTRA_V = {"17": (11.56633, 104.92177), "36": (11.55136, 104.93501)}
 
+# Relocation sites off STT's maps. R55: Monorom 1, the village built for evictees
+# on the Mong Reththy oil palm plantation (Choeung Kor commune, Prey Nob, Preah
+# Sihanouk; RSPO filing). Point = the plantation in OpenStreetMap, approximate.
+EXTRA_R = {"55": (10.83886, 103.78980)}
+
 # Relocation site names, from the FF23 p14 legend (STT, Dec 2014).
 R_NAMES = {
     1: "Mlop Por II", 2: "Phum Andong / Sambok Chap", 3: "Mlop Por", 4: "Anlong Kong Thmey",
@@ -38,6 +43,7 @@ R_NAMES = {
     44: "Sen Sok / Anlong Kngan", 45: "Trapeang Reang Thmey", 46: "Koh Pich / Kroboa 1", 47: "Ponleu Pich / Kroboa 2",
     48: "Samrong Meanchey Thmey", 49: "Borei Keila (Phnom Bat)", 50: "Peap Nhonhum Nei Kuma Center",
     51: "GK Rafaela", 52: "Roung Damrei", 53: "Samrong Khang Lech", 54: "Chey Chhomnas",
+    55: "Monorom 1, Mong Reththy plantation, Preah Sihanouk (approximate)",
 }
 
 
@@ -50,6 +56,8 @@ def points():
             pts[f"{prefix}{n}"] = (p["lat"], p["lon"])
     for n, ll in EXTRA_V.items():
         pts[f"V{n}"] = ll
+    for n, ll in EXTRA_R.items():
+        pts[f"R{n}"] = ll
     return pts
 
 

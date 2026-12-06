@@ -7,6 +7,7 @@
 <meta name="description" content="Animated map of evictions and relocations in Phnom Penh, 1990 to 2012, from Sahmakum Teang Tnaut's records.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="locate.js"></script>
 <script src="data.js"></script>
 <style>
 /* Phone drag bar: hidden on desktop, where the sheet adds no box. */
@@ -213,6 +214,7 @@ L.control.layers({
 // Open on Phnom Penh: sites far outside the city (R55, Monorom 1, 150 km away)
 // stay reachable along their line but don't widen the opening view.
 var FAR = {R55:true};
+locateMe(map, {zoom:function(){ return 15; }, area:[[11.2, 104.4], [12.1, 105.3]], place:'the Phnom Penh area'});
 map.fitBounds(L.latLngBounds(Object.keys(SITES).filter(function(id){ return !FAR[id]; }).map(ll)), {padding:[20,20]});
 
 var layers = {thr:L.layerGroup().addTo(map), fl:L.layerGroup().addTo(map), un:L.layerGroup().addTo(map), ev:L.layerGroup().addTo(map), rel:L.layerGroup().addTo(map)};

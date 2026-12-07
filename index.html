@@ -29,8 +29,14 @@ button{font:13px sans-serif;padding:5px 10px;border:1px solid #888;border-radius
 #title{position:absolute;top:10px;left:56px;z-index:500;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:min(360px,calc(100vw - 90px));box-sizing:border-box;box-shadow:0 1px 6px rgba(0,0,0,.15)}
 #title h1{font:700 17px/1.2 Georgia,serif;margin:0 0 2px}
 #title .sub{font-size:12px;color:var(--muted);margin:0 0 6px}
-#title .k{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;margin:4px 0}
-/* Legend entries double as layer switches. */
+#title .k{margin:4px 0}
+#title .cats{display:flex;gap:6px;flex-wrap:wrap}
+/* Layer list: a checkbox per layer; its categories fold away while it is off. */
+.lay label{display:flex;gap:7px;align-items:center;min-height:26px;font-size:13px;cursor:pointer}
+.lay input{flex:none;width:16px;height:16px;margin:0}
+.lay .cats{margin:0 0 4px 23px}
+.lay label:has(input:not(:checked))+.cats{display:none}
+@media (max-width:700px){.lay label{min-height:36px}}
 #title .k button{font:12px sans-serif;padding:3px 7px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--fg)}
 #title .k button[aria-pressed="false"]{opacity:.4;text-decoration:line-through}
 .sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
@@ -90,11 +96,14 @@ button{font:13px sans-serif;padding:5px 10px;border:1px solid #888;border-radius
   <h1>Phnom Penh Evictions</h1>
   <p class="sub">Over 29,700 families evicted from the city's informal settlements, 1990&ndash;2012, the relocation sites many were sent to, and 12,000 more families under threat by 2014.</p>
   <div class="k" title="Click to show or hide">
-    <button data-k="ev" aria-pressed="true"><i class="sw ev"></i>Evicted settlement</button>
-    <button data-k="un" aria-pressed="true"><i class="sw un"></i>Unverified</button>
-    <button data-k="rel" aria-pressed="true"><i class="sw rel">&#9733;</i>Relocation site</button>
-    <button data-k="thr" aria-pressed="true"><i class="sw thr"></i>Threat of eviction</button>
-    <button data-k="fl" aria-pressed="true"><i class="sw fl"></i>Move</button>
+    <div class="lay"><label><input type="checkbox" data-layer="evs" checked><span>Evictions</span></label>
+    <div class="cats">
+      <button data-k="ev" aria-pressed="true"><i class="sw ev"></i>Evicted settlement</button>
+      <button data-k="un" aria-pressed="true"><i class="sw un"></i>Unverified</button>
+    </div></div>
+    <div class="lay"><label><input type="checkbox" data-layer="rel" checked><i class="sw rel">&#9733;</i><span>Relocation sites</span></label></div>
+    <div class="lay"><label><input type="checkbox" data-layer="fl" checked><i class="sw fl"></i><span>Moves</span></label></div>
+    <div class="lay"><label><input type="checkbox" data-layer="thr" checked><i class="sw thr"></i><span>Threats of eviction</span></label></div>
     <button id="aboutBtn">About</button>
   </div>
   <p class="k-note">&#9734; Hollow star, dashed line: approximate location or inferred destination.</p>
@@ -218,7 +227,7 @@ locateMe(map, {zoom:function(){ return 15; }, area:[[11.2, 104.4], [12.1, 105.3]
 map.fitBounds(L.latLngBounds(Object.keys(SITES).filter(function(id){ return !FAR[id]; }).map(ll)), {padding:[20,20]});
 
 var layers = {thr:L.layerGroup().addTo(map), fl:L.layerGroup().addTo(map), un:L.layerGroup().addTo(map), ev:L.layerGroup().addTo(map), rel:L.layerGroup().addTo(map)};
-var on = {ev:true, un:true, rel:true, fl:true, thr:true};
+var on = {evs:true, ev:true, un:true, rel:true, fl:true, thr:true};
 
 // Quadratic Bézier from a to b, bent to the right of travel, in lat/lng.
 function arc(a, b){
@@ -514,12 +523,24 @@ $('play').addEventListener('click', function(){
 });
 $('slider').addEventListener('input', function(){ stop(); setYear(+this.value); });
 
+// Layer list: checkboxes for layers, buttons for the categories of
+// Evictions, which show only while that layer is on.
+function relayer(){
+  Object.keys(layers).forEach(function(k){
+    var up = on[k] && (on.evs || k !== 'ev' && k !== 'un');
+    if (up){ layers[k].addTo(map); } else { map.removeLayer(layers[k]); }
+  });
+}
+document.querySelector('#title .k').addEventListener('change', function(ev){
+  on[ev.target.dataset.layer] = ev.target.checked;
+  relayer();
+});
 document.querySelectorAll('#title .k button[data-k]').forEach(function(b){
   b.addEventListener('click', function(){
     var k = b.dataset.k;
     on[k] = !on[k];
     b.setAttribute('aria-pressed', on[k]);
-    if (on[k]){ layers[k].addTo(map); } else { map.removeLayer(layers[k]); }
+    relayer();
   });
 });
 

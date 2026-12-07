@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="locate.js"></script>
+<script src="dock.js"></script>
 <script src="data.js"></script>
 <style>
 /* Phone drag bar: hidden on desktop, where the sheet adds no box. */
@@ -168,8 +169,8 @@ button{font:13px sans-serif;padding:5px 10px;border:1px solid #888;border-radius
 //                  this year's arcs animate in, older ones fade
 (function(){
 var YEAR_MIN = 1990, YEAR_MAX = 2014;
-var PLAY_MS = 2400;        // per year while playing
-var DRAW_MS = 1500;        // arc draw-in time
+var PLAY_MS = 1200;        // a year with evictions or threats
+var DRAW_MS = 750;         // arc draw-in time
 var ARC_STEPS = 32;        // points per arc
 var ARC_BEND = 0.22;       // arc height as a share of its length
 var R_SCALE = 0.55;        // circle radius = sqrt(families) * R_SCALE
@@ -210,6 +211,7 @@ var dated = EVENTS.filter(function(e){ return e[E.year] != null; });
 // --- Map ------------------------------------------------------------
 
 var canvas = L.canvas({padding:.3});
+dock.panel({id:'title', side:'left', width:360, bottom:'170px'});
 var map = L.map('map', {renderer:canvas, zoomSnap:.25});
 var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
 var gray = L.tileLayer(ESRI + 'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {maxZoom:16,
@@ -510,16 +512,20 @@ if (window.ResizeObserver){ new ResizeObserver(drawChart).observe(svg); }
 
 // --- Controls -------------------------------------------------------
 
-var timer = null;
-function stop(){ clearInterval(timer); timer = null; $('play').innerHTML = '&#9654; Play'; $('play').setAttribute('aria-label', 'Play'); }
+var timer = null, speed = dock.speed($('play'));
+// Quiet years, with nothing new to see, go by twice as fast.
+function wait(){ return (perYear[year].all || perYear[year].thr ? PLAY_MS : PLAY_MS / 2) / speed(); }
+function step(){
+  if (year >= YEAR_MAX){ stop(); return; }
+  setYear(year + 1);
+  timer = setTimeout(step, wait());
+}
+function stop(){ clearTimeout(timer); timer = null; $('play').innerHTML = '&#9654; Play'; $('play').setAttribute('aria-label', 'Play'); }
 $('play').addEventListener('click', function(){
   if (timer){ stop(); return; }
   if (year >= YEAR_MAX){ setYear(YEAR_MIN); }
   $('play').innerHTML = '&#10074;&#10074; Pause'; $('play').setAttribute('aria-label', 'Pause');
-  timer = setInterval(function(){
-    if (year >= YEAR_MAX){ stop(); return; }
-    setYear(year + 1);
-  }, PLAY_MS);
+  timer = setTimeout(step, wait());
 });
 $('slider').addEventListener('input', function(){ stop(); setYear(+this.value); });
 

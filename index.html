@@ -10,6 +10,8 @@
 <script src="locate.js"></script>
 <script src="dock.js"></script>
 <script src="data.js"></script>
+<script src="tour.js" defer></script>
+<script src="tour-steps.js" defer></script>
 <style>
 /* Phone drag bar: hidden on desktop, where the sheet adds no box. */
 #grab{display:none}
@@ -57,6 +59,12 @@ button{font:13px sans-serif;padding:5px 10px;border:1px solid #888;border-radius
 .star{color:var(--rel);text-align:center;line-height:1;text-shadow:0 0 1px #000,0 0 1px #000;cursor:pointer}
 .star.old{opacity:.75}
 .k-note{font-size:11.5px;color:var(--muted);margin:2px 0 0}.star.none{color:#9aa0a6;text-shadow:none;opacity:.7}
+/* Details: a docked panel on the right. Pointing at a place previews it; a click keeps it. */
+#details{position:absolute;top:0;right:0;bottom:170px;width:300px;z-index:500;background:var(--panel);border-left:1px solid var(--line);box-sizing:border-box;padding:10px 14px;overflow:auto;font-size:13px}
+#details .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 11px sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+#details button{padding:2px 8px;font-size:12px}
+#details.min #detIn{display:none}
+#detIn{margin-top:6px}
 .nm-tip{background:rgba(255,255,255,.85);border:0;box-shadow:none;padding:0 3px;font:600 11px sans-serif;color:#222}
 .nm-tip:before{display:none}
 /* Phone: map and timeline stay pinned at the top; legend and the
@@ -76,6 +84,7 @@ button{font:13px sans-serif;padding:5px 10px;border:1px solid #888;border-radius
   #count{font-size:12px;line-height:1.3}
   #chart{min-height:0}
   #title{position:static;order:3;width:auto;border:0;border-radius:0;box-shadow:none;background:var(--bg);padding:12px 16px 24px}
+  #details{position:static;order:4;width:auto;border:0;border-top:1px solid var(--line)}
   #list{max-height:none}
   #title .k button,#play,#aboutBtn{min-height:36px}
   #about{z-index:2000}
@@ -106,12 +115,13 @@ button{font:13px sans-serif;padding:5px 10px;border:1px solid #888;border-radius
     <div class="lay"><label><input type="checkbox" data-layer="rel" checked><i class="sw rel">&#9733;</i><span>Relocation sites</span></label></div>
     <div class="lay"><label><input type="checkbox" data-layer="fl" checked><i class="sw fl"></i><span>Moves</span></label></div>
     <div class="lay"><label><input type="checkbox" data-layer="thr" checked><i class="sw thr"></i><span>Threats of eviction</span></label></div>
-    <button id="aboutBtn">About</button>
+    <button id="aboutBtn">About</button> <button id="tourBtn" type="button">Take the tour</button>
   </div>
   <p class="k-note">&#9734; Hollow star, dashed line: approximate location or inferred destination.</p>
   <div id="list" aria-live="polite"></div>
 </div>
 
+<div id="details"><div class="hd"><span>Details: point at the map, click to keep</span><button id="detMin" type="button" aria-expanded="true">Hide</button></div><div id="detIn"><p class="lbl">Point at a settlement, a relocation site or a threatened community for its families, years and sources. Click to keep it here.</p></div></div>
 <div id="panel">
   <div id="row">
     <button id="play" aria-label="Play">&#9654; Play</button>
@@ -213,6 +223,7 @@ var dated = EVENTS.filter(function(e){ return e[E.year] != null; });
 
 var canvas = L.canvas({padding:.3});
 dock.panel({id:'title', side:'left', width:360, bottom:'170px'});
+dock.panel({id:'details', side:'right', width:300, bottom:'170px'});
 var map = L.map('map', {renderer:canvas, zoomSnap:.25});
 var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
 var gray = L.tileLayer(ESRI + 'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {maxZoom:16,
@@ -281,6 +292,28 @@ function sitePopup(id){
     '<div class="lbl" style="margin-top:4px">Sources: ' + (id === 'R55' ? DOCS.monorom : EXTRA_SITE[id] ? DOCS.ff23 + ' (the move), ' + osm(EXTRA_SITE[id]) : isApprox[id] ? DOCS.ff23 + ' (the move); position approximate, see the site name' : DOCS.ff21 + ' (site survey), ' + DOCS.ff23 + ' (moves)') + '</div>';
 }
 
+// --- Details: pointing previews, a click keeps -------------------------
+// The place in focus also brings its own flows forward.
+var detOn = true, pinned = null, focus = null, DET_HINT = $('detIn').innerHTML;
+function showDet(id, html){
+  focus = id;
+  $('detIn').innerHTML = html ? html + '<p class="lbl" style="margin-top:6px">' + (pinned ? 'Kept. Click it again, or the map, to let go.' : 'Click to keep this here.') + '</p>' : DET_HINT;
+  drawFlows(year, 1);
+}
+// Leaflet events for one marker: hover previews, click keeps.
+function picks(id, html){
+  return {mouseover:function(){ if(detOn && !pinned){ showDet(id, html()); } },
+    mouseout:function(){ if(!pinned){ showDet(null); } },
+    click:function(e){ L.DomEvent.stopPropagation(e); pinned = pinned === id ? null : id; showDet(id, html()); }};
+}
+map.on('click', function(){ if(pinned){ pinned = null; showDet(null); } });
+$('detMin').onclick = function(){
+  detOn = !detOn;
+  $('details').classList.toggle('min', !detOn);
+  this.textContent = detOn ? 'Hide' : 'Show';
+  this.setAttribute('aria-expanded', detOn);
+};
+
 // --- Draw state for a year ------------------------------------------
 
 var year = 1990, anim = null, animStart = 0;
@@ -315,7 +348,7 @@ function drawSites(y){
     var icon = L.divIcon({className:'', iconSize:[px, px], iconAnchor:[px / 2, px / 2],
       html:'<div class="star' + (n ? (now ? '' : ' old') : ' none') + '" style="font-size:' + px + 'px">' + (isApprox[id] ? '&#9734;' : '&#9733;') + '</div>'});
     L.marker(ll(id), {icon:icon, keyboard:false})
-      .bindPopup(function(){ return sitePopup(id); }, {maxWidth:300})
+      .on(picks(id, function(){ return sitePopup(id); }))
       .bindTooltip(SITES[id][S.name])
       .addTo(layers.rel);
   });
@@ -331,7 +364,7 @@ function drawSites(y){
     var style = unv ? {radius:r, color:COL.ev, weight:1.5, dashArray:'3 2', fillOpacity:0, opacity:now ? 1 : .55}
                     : {radius:r, color:'#fff', weight:1, fillColor:COL.ev, fillOpacity:now ? .9 : .4};
     L.circleMarker(ll(id), style)
-      .bindPopup(function(){ return originPopup(id); }, {maxWidth:300})
+      .on(picks(id, function(){ return originPopup(id); }))
       .bindTooltip(SITES[id][S.name], labelled[id] ? {permanent:true, direction:'right', className:'nm-tip', offset:[r, 0]} : {})
       .addTo(unv ? layers.un : layers.ev);
   });
@@ -348,7 +381,7 @@ function drawThreats(y){
     if (yr > y){ return; }
     L.circleMarker([h[T.lat], h[T.lon]], {radius:Math.max(2.5, Math.sqrt(h[T.fam]) * .3), color:'#fff', weight:.8,
         fillColor:COL.thr, fillOpacity:yr === y ? .95 : .6})
-      .bindPopup(threatPopup(h), {maxWidth:280})
+      .on(picks('t:' + h[T.name], function(){ return threatPopup(h); }))
       .bindTooltip(h[T.name])
       .addTo(layers.thr);
   });
@@ -380,8 +413,10 @@ function drawFlows(y, progress){
       var pts = arc(ll(e[E.origin]), b);
       // Dashed when the destination's position is approximate or the match is inferred.
       var dash = isApprox[d[0]] || /\(inferred/.test(e[E.note]) ? '6 5' : null;
+      // A place in focus brings its own flows forward.
       if (!now){
-        L.polyline(pts, {color:COL.flow, weight:w, opacity:.18, dashArray:dash, interactive:false}).addTo(layers.fl);
+        var mine = focus && (focus === e[E.origin] || focus === d[0]);
+        L.polyline(pts, {color:COL.flow, weight:mine ? w + .5 : w, opacity:mine ? .9 : .18, dashArray:dash, interactive:false}).addTo(layers.fl);
         return;
       }
       var k = Math.max(1, Math.round(progress * ARC_STEPS));
@@ -566,6 +601,9 @@ $('unplaced').textContent = noLoc.length + ' verified evictions (' + fmt(noLocFa
 // A year in the URL hash (#2006) opens the map at that year.
 drawChart();
 setYear(parseInt(location.hash.slice(1), 10) || YEAR_MIN);
+// For the tour (tour-steps.js): set the scene each step explains.
+window.APP = {year:function(y){ stop(); setYear(y); }, site:function(id){ pinned = id; showDet(id, id[0] === 'R' ? sitePopup(id) : originPopup(id)); },
+  reset:function(){ stop(); pinned = null; showDet(null); setYear(YEAR_MAX); }};
 })();
 </script>
 <script>

@@ -7,6 +7,8 @@
 <meta name="description" content="Animated map of evictions and relocations in Phnom Penh, 1990 to 2012, from Sahmakum Teang Tnaut's records.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="i18n-km.js"></script>
+<script src="i18n.js" data-key="phnom-penh-evictions-lang" data-lang="km"></script>
 <script src="locate.js"></script>
 <script src="dock.js"></script>
 <script src="data.js"></script>
@@ -95,6 +97,8 @@ button{font:13px sans-serif;padding:5px 10px;border:1px solid #888;border-radius
   :root:not([data-theme="light"]) #title .k button,:root:not([data-theme="light"]) #list button{background:transparent}
 }
 :root[data-theme="dark"]{--bg:#17181b;--fg:#e8e8ea;--muted:#a0a3a8;--line:#3a3b40;--panel:rgba(23,24,27,.95)}
+#langBtn{float:right;margin:2px 0 0 8px;padding:2px 8px;font-size:12px}
+html.lang-km body{line-height:1.6}
 </style>
 </head>
 <body>
@@ -103,7 +107,7 @@ button{font:13px sans-serif;padding:5px 10px;border:1px solid #888;border-radius
 <div id="sheet">
 
 <div id="title">
-  <a class="esj" href="https://wilfredwaters.github.io/gis-for-equity/" style="display:inline-block;margin:0 0 4px;font:600 12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;color:inherit;opacity:.8">&larr; Other ESJ Apps</a>
+  <a class="esj" href="https://wilfredwaters.github.io/gis-for-equity/" style="display:inline-block;margin:0 0 4px;font:600 12px/1.4 -apple-system,'Segoe UI',Arial,sans-serif;color:inherit;opacity:.8">&larr; Other ESJ Apps</a> <button id="langBtn" type="button" data-no-l lang="km">ខ្មែរ</button>
   <h1>Phnom Penh Evictions</h1>
   <p class="sub">Over 29,700 families evicted from the city's informal settlements, 1990&ndash;2012, the relocation sites many were sent to, and 12,000 more families under threat by 2014.</p>
   <div class="k" title="Click to show or hide">
@@ -194,7 +198,7 @@ var E = {year:0, name:1, khan:2, fam:3, origin:4, dest:5, note:6, src:7, status:
 var S = {lat:0, lon:1, name:2, khan:3};
 // Sites FF23 names but STT's maps don't show: the OpenStreetMap landmark used.
 var EXTRA_SITE = {R56:'Wat Kob Srov', R57:'Wat Chhouk Va pagoda', R58:'Chaom Chao village'};
-function osm(name){ return '<a href="https://www.openstreetmap.org/search?query=' + encodeURIComponent(name + ', Phnom Penh') + '" target="_blank" rel="noopener">OpenStreetMap: ' + esc(name) + '</a> (approximate location)'; }
+function osm(name){ return '<a href="https://www.openstreetmap.org/search?query=' + encodeURIComponent(name + ', Phnom Penh') + '" target="_blank" rel="noopener">OpenStreetMap: ' + esc(name) + '</a> ' + tr('(approximate location)'); }
 // Sites placed approximately (build.py APPROX), drawn as hollow stars with dashed lines.
 var isApprox = {};
 APPROX.forEach(function(id){ isApprox[id] = true; });
@@ -213,7 +217,7 @@ var STAR_MIN = 12, STAR_SCALE = 0.45; // star size in px = STAR_MIN + sqrt(famil
 
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function $(id){ return document.getElementById(id); }
-function fmt(n){ return n == null ? 'unknown' : n.toLocaleString('en-US'); }
+function fmt(n){ return n == null ? tr('unknown') : n.toLocaleString('en-US'); }
 function rad(f){ return Math.max(R_MIN, Math.sqrt(f || 0) * R_SCALE); }
 function ll(id){ var s = SITES[id]; return [s[S.lat], s[S.lon]]; }
 
@@ -258,23 +262,23 @@ function arc(a, b){
 // --- Popups ---------------------------------------------------------
 
 function destText(e){
-  var d = e[E.dest].map(function(x){ return esc(SITES[x[0]][S.name]) + (e[E.dest].length > 1 ? ' (' + fmt(x[1]) + ')' : ''); });
-  return d.length ? 'Moved to ' + d.join(', ') : '';
+  var d = e[E.dest].map(function(x){ return esc(tr(SITES[x[0]][S.name])) + (e[E.dest].length > 1 ? ' (' + fmt(x[1]) + ')' : ''); });
+  return d.length ? tr('Moved to {d}', {d:d.join(', ')}) : '';
 }
 
 function eventLine(e){
-  var bits = ['<b>' + (e[E.year] || 'Year unknown') + '</b>: ' + fmt(e[E.fam]) + ' families'];
-  if (e[E.status] === 'u'){ bits.push('<i>unverified</i>'); }
+  var bits = ['<b>' + (e[E.year] || tr('Year unknown')) + '</b>: ' + tr('{n} families', {n:fmt(e[E.fam])})];
+  if (e[E.status] === 'u'){ bits.push('<i>' + tr('unverified') + '</i>'); }
   var dt = destText(e);
   if (dt){ bits.push(dt); }
-  if (e[E.note]){ bits.push(esc(e[E.note])); }
-  return '<div style="margin-top:4px">' + bits.join('. ') + '. <span class="lbl">Source: ' + esc(e[E.src]) + ', compiled in ' + DOCS.ff23 + '</span></div>';
+  if (e[E.note]){ bits.push(esc(tr(e[E.note]))); }
+  return '<div style="margin-top:4px">' + bits.join('. ') + '. <span class="lbl">' + tr('Source: {s}, compiled in {d}', {s:esc(e[E.src]), d:DOCS.ff23}) + '</span></div>';
 }
 
 function originPopup(id){
   var s = SITES[id];
   var evs = EVENTS.filter(function(e){ return e[E.origin] === id; });
-  return '<b>' + esc(s[S.name]) + '</b><br><span class="lbl">Khan ' + esc(s[S.khan]) + '</span>' + evs.map(eventLine).join('');
+  return '<b>' + esc(s[S.name]) + '</b><br><span class="lbl">' + tr('Khan {k}', {k:esc(tr(s[S.khan]))}) + '</span>' + evs.map(eventLine).join('');
 }
 
 function sitePopup(id){
@@ -283,13 +287,13 @@ function sitePopup(id){
   EVENTS.forEach(function(e){
     e[E.dest].forEach(function(d){
       if (d[0] !== id){ return; }
-      var from = e[E.origin] ? SITES[e[E.origin]][S.name] : e[E.name] + ' (origin not mapped)';
-      rows.push('<div style="margin-top:4px"><b>' + e[E.year] + '</b>: ' + fmt(d[1]) + ' families from ' + esc(from) + (e[E.note] ? '. <span class="lbl">' + esc(e[E.note]) + '</span>' : '') + '</div>');
+      var from = e[E.origin] ? tr(SITES[e[E.origin]][S.name]) : e[E.name] + ' ' + tr('(origin not mapped)');
+      rows.push('<div style="margin-top:4px"><b>' + e[E.year] + '</b>: ' + tr('{n} families from {f}', {n:fmt(d[1]), f:esc(from)}) + (e[E.note] ? '. <span class="lbl">' + esc(tr(e[E.note])) + '</span>' : '') + '</div>');
     });
   });
-  return '<b>' + esc(s[S.name]) + '</b><br><span class="lbl">Relocation site</span>' +
-    (rows.length ? rows.join('') : '<div style="margin-top:4px" class="lbl">No eviction in the STT record is linked to this site.</div>') +
-    '<div class="lbl" style="margin-top:4px">Sources: ' + (id === 'R55' ? DOCS.monorom : EXTRA_SITE[id] ? DOCS.ff23 + ' (the move), ' + osm(EXTRA_SITE[id]) : isApprox[id] ? DOCS.ff23 + ' (the move); position approximate, see the site name' : DOCS.ff21 + ' (site survey), ' + DOCS.ff23 + ' (moves)') + '</div>';
+  return '<b>' + esc(s[S.name]) + '</b><br><span class="lbl">' + tr('Relocation site') + '</span>' +
+    (rows.length ? rows.join('') : '<div style="margin-top:4px" class="lbl">' + tr('No eviction in the STT record is linked to this site.') + '</div>') +
+    '<div class="lbl" style="margin-top:4px">' + tr('Sources:') + ' ' + (id === 'R55' ? DOCS.monorom : EXTRA_SITE[id] ? DOCS.ff23 + ' ' + tr('(the move),') + ' ' + osm(EXTRA_SITE[id]) : isApprox[id] ? DOCS.ff23 + ' ' + tr('(the move); position approximate, see the site name') : DOCS.ff21 + ' ' + tr('(site survey),') + ' ' + DOCS.ff23 + ' ' + tr('(moves)')) + '</div>';
 }
 
 // --- Details: pointing previews, a click keeps -------------------------
@@ -388,10 +392,10 @@ function drawThreats(y){
 }
 
 function threatPopup(h){
-  return '<b>' + esc(h[T.name]) + '</b><br><span class="lbl">Khan ' + esc(h[T.khan]) + ' \u00b7 under ' + (h[T.formal] === 'f' ? 'formal' : 'informal') + ' threat of eviction</span>' +
-    '<div style="margin-top:4px">' + fmt(h[T.fam]) + ' families, settled ' + h[T.settled] + '. Notified ' + (h[T.year] || 'year unknown') +
-    (h[T.notice] ? ' (' + esc(h[T.notice].toLowerCase()) + ')' : '') + '. Reason given: ' + esc(h[T.reason] || 'unknown') + '.</div>' +
-    '<div class="lbl" style="margin-top:4px">Source: ' + DOCS.ff24 + '</div>';
+  return '<b>' + esc(h[T.name]) + '</b><br><span class="lbl">' + tr('Khan {k}', {k:esc(tr(h[T.khan]))}) + ' \u00b7 ' + tr(h[T.formal] === 'f' ? 'under formal threat of eviction' : 'under informal threat of eviction') + '</span>' +
+    '<div style="margin-top:4px">' + tr('{n} families, settled {s}.', {n:fmt(h[T.fam]), s:h[T.settled]}) + ' ' + tr('Notified {y}', {y:h[T.year] || tr('year unknown')}) +
+    (h[T.notice] ? ' (' + esc(LANG === 'en' ? h[T.notice].toLowerCase() : tr(h[T.notice])) + ')' : '') + '. ' + tr('Reason given: {r}.', {r:esc(tr(h[T.reason] || 'unknown'))}) + '</div>' +
+    '<div class="lbl" style="margin-top:4px">' + tr('Source:') + ' ' + DOCS.ff24 + '</div>';
 }
 
 // Past arcs are drawn once, faint; this year's arcs animate in.
@@ -457,16 +461,16 @@ function showCount(){
     if (e[E.year] === year){ n += e[E.fam] || 0; }
   });
   var thr = THREATS.reduce(function(a, h){ return a + ((h[T.year] == null ? YEAR_MAX : Math.min(h[T.year], YEAR_MAX)) <= year ? h[T.fam] : 0); }, 0);
-  $('count').textContent = fmt(n) + ' families evicted in ' + year + ' · ' + fmt(cum) + ' since 1990' + (thr ? ' · ' + fmt(thr) + ' under threat' : '');
+  $('count').textContent = tr('{n} families evicted in {y}', {n:fmt(n), y:year}) + ' · ' + tr('{n} since 1990', {n:fmt(cum)}) + (thr ? ' · ' + tr('{n} under threat', {n:fmt(thr)}) : '');
 }
 
 function showList(){
   var evs = dated.filter(function(e){ return e[E.year] === year; });
-  var html = '<div class="hd">' + year + ': ' + (evs.length ? evs.length + ' recorded evictions' : 'no recorded evictions') + '</div>';
+  var html = '<div class="hd">' + year + ': ' + (evs.length ? tr('{n} recorded evictions', {n:evs.length}) : tr('no recorded evictions')) + '</div>';
   evs.forEach(function(e, i){
     var dt = destText(e);
-    html += '<button data-i="' + EVENTS.indexOf(e) + '"><span class="n">' + esc(e[E.name]) + '</span> <span class="m">' + esc(e[E.khan]) +
-      ' · ' + fmt(e[E.fam]) + ' families' + (e[E.status] === 'u' ? ' · unverified' : '') + (dt ? ' · ' + dt : '') + (e[E.origin] ? '' : ' · location not mapped') + '</span></button>';
+    html += '<button data-i="' + EVENTS.indexOf(e) + '"><span class="n">' + esc(e[E.name]) + '</span> <span class="m">' + esc(tr(e[E.khan])) +
+      ' · ' + tr('{n} families', {n:fmt(e[E.fam])}) + (e[E.status] === 'u' ? ' · ' + tr('unverified') : '') + (dt ? ' · ' + dt : '') + (e[E.origin] ? '' : ' · ' + tr('location not mapped')) + '</span></button>';
   });
   $('list').innerHTML = html;
 }
@@ -522,7 +526,7 @@ function drawChart(){
     }
   }
   var peak = el('text', {x:w - pad.r, y:pad.t + 9, 'text-anchor':'end', 'font-size':10, fill:fg, opacity:.7});
-  peak.textContent = w > 600 ? 'families evicted per year (blue: sent to a known relocation site); below: families newly under threat' : 'evicted above, threatened below';
+  peak.textContent = tr(w > 600 ? 'families evicted per year (blue: sent to a known relocation site); below: families newly under threat' : 'evicted above, threatened below');
   svg.appendChild(peak);
   svg.appendChild(el('rect', {id:'cur', y:0, height:h - pad.b, fill:'none', stroke:fg, 'stroke-width':1.5, rx:2}));
   markChart();
@@ -595,12 +599,14 @@ document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape'){ $('
 var noLoc = EVENTS.filter(function(e){ return e[E.status] === 'v' && !e[E.origin] && !e[E.dest].length; });
 var noLocFam = noLoc.reduce(function(a, e){ return a + (e[E.fam] || 0); }, 0);
 var undated = EVENTS.filter(function(e){ return e[E.year] == null; }).length;
-$('unplaced').textContent = noLoc.length + ' verified evictions (' + fmt(noLocFam) + ' families) have no location or destination on STT\'s maps, so they appear in the year list and the chart but not on the map. ' +
-  undated + ' unverified evictions with no year are left off the timeline.';
+$('unplaced').textContent = tr('{n} verified evictions ({f} families) have no location or destination on STT\'s maps, so they appear in the year list and the chart but not on the map.', {n:noLoc.length, f:fmt(noLocFam)}) + ' ' +
+  tr('{n} unverified evictions with no year are left off the timeline.', {n:undated});
 
 // A year in the URL hash (#2006) opens the map at that year.
 drawChart();
 setYear(parseInt(location.hash.slice(1), 10) || YEAR_MIN);
+if(LANG === 'km'){ $('langBtn').textContent = 'English'; $('langBtn').lang = 'en'; }
+$('langBtn').onclick = function(){ setLang(LANG === 'km' ? 'en' : 'km'); };
 // For the tour (tour-steps.js): set the scene each step explains.
 window.APP = {year:function(y){ stop(); setYear(y); }, site:function(id){ pinned = id; showDet(id, id[0] === 'R' ? sitePopup(id) : originPopup(id)); },
   reset:function(){ stop(); pinned = null; showDet(null); setYear(YEAR_MAX); }};

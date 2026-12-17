@@ -97,7 +97,9 @@ button{font:13px sans-serif;padding:5px 10px;border:1px solid #888;border-radius
   :root:not([data-theme="light"]) #title .k button,:root:not([data-theme="light"]) #list button{background:transparent}
 }
 :root[data-theme="dark"]{--bg:#17181b;--fg:#e8e8ea;--muted:#a0a3a8;--line:#3a3b40;--panel:rgba(23,24,27,.95)}
-#langBtn{float:right;margin:2px 0 0 8px;padding:2px 8px;font-size:12px}
+#langBtn{float:right;width:max-content;justify-self:end;margin:0 0 6px 10px;padding:6px 14px 6px 11px;min-height:36px;font:700 15px/1.2 -apple-system,'Segoe UI',Arial,sans-serif;color:#fff;background:#1a73e8;border:2px solid #fff;border-radius:999px;box-shadow:0 0 0 3px rgba(26,115,232,.45),0 2px 8px rgba(0,0,0,.4);cursor:pointer;opacity:1}
+#langBtn::before{content:'\1F310\00A0'}
+#langBtn:hover{background:#1557b0}
 html.lang-km body{line-height:1.6}
 </style>
 </head>

@@ -432,7 +432,46 @@ function drawFlows(y, progress){
       }
     });
   });
+  declutter();
 }
+
+// Names keep clear of each other and of the bright arcs (this year's, or a
+// place in focus's): each tries the right of its dot, then the left, else
+// hides. Faint past arcs are background and do not count. Largest first.
+var BRIGHT = .5;
+function segX(a, b){
+  function o(px, py, qx, qy, rx, ry){ return Math.sign((qx - px) * (ry - py) - (qy - py) * (rx - px)); }
+  return o(a[0], a[1], a[2], a[3], b[0], b[1]) !== o(a[0], a[1], a[2], a[3], b[2], b[3]) && o(b[0], b[1], b[2], b[3], a[0], a[1]) !== o(b[0], b[1], b[2], b[3], a[2], a[3]);
+}
+function segHitsBox(g, b){
+  function inside(x, y){ return x > b[0] && x < b[2] && y > b[1] && y < b[3]; }
+  return inside(g[0], g[1]) || inside(g[2], g[3]) || segX(g, [b[0], b[1], b[2], b[1]]) || segX(g, [b[2], b[1], b[2], b[3]]) || segX(g, [b[2], b[3], b[0], b[3]]) || segX(g, [b[0], b[3], b[0], b[1]]);
+}
+function declutter(){
+  var segs = [], tips = [], kept = [], box0 = map.getContainer().getBoundingClientRect();
+  layers.fl.eachLayer(function(l){
+    if(!(l instanceof L.Polyline) || l.options.opacity < BRIGHT){ return; }
+    var pts = l.getLatLngs().map(function(q){ return map.latLngToContainerPoint(q); });
+    for(var i = 1; i < pts.length; i++){ segs.push([pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y]); }
+  });
+  [layers.ev, layers.un].forEach(function(g){
+    if(!map.hasLayer(g)){ return; }
+    g.eachLayer(function(l){ var t = l.getTooltip(); if(t && t.options.permanent && t.getElement()){ tips.push({l:l, t:t}); } });
+  });
+  tips.sort(function(a, b){ return b.l.options.radius - a.l.options.radius; }).forEach(function(o){
+    var t = o.t, r = o.l.options.radius, el = t.getElement(), spot = null;
+    ['right', 'left'].some(function(d){
+      t.options.direction = d; t.options.offset = [d === 'right' ? r : -r, 0]; t.update();
+      var q = el.getBoundingClientRect(), b = [q.left - box0.left, q.top - box0.top, q.right - box0.left, q.bottom - box0.top];
+      var clear = !kept.some(function(k){ return b[0] < k[2] && b[2] > k[0] && b[1] < k[3] && b[3] > k[1]; }) && !segs.some(function(g){ return segHitsBox(g, b); });
+      if(clear){ spot = b; }
+      return clear;
+    });
+    el.style.visibility = spot ? '' : 'hidden';
+    if(spot){ kept.push(spot); }
+  });
+}
+map.on('zoomend moveend', function(){ declutter(); });
 
 function animate(){
   var p = Math.min(1, (performance.now() - animStart) / DRAW_MS);

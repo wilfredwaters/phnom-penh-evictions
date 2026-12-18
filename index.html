@@ -454,6 +454,15 @@ function declutter(){
     var pts = l.getLatLngs().map(function(q){ return map.latLngToContainerPoint(q); });
     for(var i = 1; i < pts.length; i++){ segs.push([pts[i - 1].x, pts[i - 1].y, pts[i].x, pts[i].y]); }
   });
+  // Dots and stars: no name covers one but its own.
+  var dots = [];
+  [layers.ev, layers.un, layers.thr, layers.rel].forEach(function(g){
+    if(!map.hasLayer(g)){ return; }
+    g.eachLayer(function(l){
+      var c = map.latLngToContainerPoint(l.getLatLng()), r = l.options.radius != null ? l.options.radius + 1 : 6;
+      dots.push({l:l, b:[c.x - r, c.y - r, c.x + r, c.y + r]});
+    });
+  });
   [layers.ev, layers.un].forEach(function(g){
     if(!map.hasLayer(g)){ return; }
     g.eachLayer(function(l){ var t = l.getTooltip(); if(t && t.options.permanent && t.getElement()){ tips.push({l:l, t:t}); } });
@@ -463,7 +472,8 @@ function declutter(){
     ['right', 'left'].some(function(d){
       t.options.direction = d; t.options.offset = [d === 'right' ? r : -r, 0]; t.update();
       var q = el.getBoundingClientRect(), b = [q.left - box0.left, q.top - box0.top, q.right - box0.left, q.bottom - box0.top];
-      var clear = !kept.some(function(k){ return b[0] < k[2] && b[2] > k[0] && b[1] < k[3] && b[3] > k[1]; }) && !segs.some(function(g){ return segHitsBox(g, b); });
+      var clear = !kept.some(function(k){ return b[0] < k[2] && b[2] > k[0] && b[1] < k[3] && b[3] > k[1]; }) && !segs.some(function(g){ return segHitsBox(g, b); }) &&
+        !dots.some(function(d){ var k = d.b; return d.l !== o.l && b[0] < k[2] && b[2] > k[0] && b[1] < k[3] && b[3] > k[1]; });
       if(clear){ spot = b; }
       return clear;
     });
